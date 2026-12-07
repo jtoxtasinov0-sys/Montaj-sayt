@@ -4,7 +4,7 @@ import { and, asc, eq, ne } from "drizzle-orm";
 import { db } from "@/db";
 import { editorProfiles, orderFiles, orderMessages, orders, users } from "@/db/schema";
 import { cached } from "@/lib/cache";
-import { maskContacts } from "@/lib/contacts";
+import { guardContacts } from "@/lib/contact-guard";
 import { getContactsHidden } from "@/lib/data";
 import { canUpload, canWrite, orderAccess } from "@/lib/order-room";
 import { env } from "@/lib/env";
@@ -323,7 +323,7 @@ export async function relayFromTelegram(chatId: number, m: TgIncoming): Promise<
 
   const hidden = await getContactsHidden();
   const rawText = (m.file ? m.caption : m.text)?.trim() ?? "";
-  const { text: safe, masked } = hidden && rawText ? maskContacts(rawText) : { text: rawText, masked: false };
+  const { text: safe, masked } = hidden && rawText ? await guardContacts(rawText, { orderId, authorId: me.id }) : { text: rawText, masked: false };
   const now = new Date();
   const from = acc.role === "client" ? "fromClient" : "fromSpecialist";
   const ol = lang(other?.locale);

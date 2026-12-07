@@ -1,6 +1,14 @@
 import { requireAdmin } from "@/lib/auth/current";
 import { asc } from "drizzle-orm";
-import { adminSaveCards, adminSaveTier, adminSetContactsHidden, adminTelegramSetup, adminTelegramTest, adminTestIncoming } from "@/actions/admin";
+import {
+  adminSaveCards,
+  adminSaveTier,
+  adminSetContactsHidden,
+  adminTelegramSetup,
+  adminTelegramTest,
+  adminTestContacts,
+  adminTestIncoming,
+} from "@/actions/admin";
 import { AdminHead } from "@/components/admin-bits";
 import { PaymentCardFields } from "@/components/admin-cards";
 import { ActionForm, SubmitButton } from "@/components/form";
@@ -8,6 +16,7 @@ import { Field } from "@/components/page-bits";
 import { db } from "@/db";
 import { priceTiers, type PriceTier } from "@/db/schema";
 import { MAX_PAYMENT_CARDS, PAYMENT_METHODS } from "@/lib/constants";
+import { contactAiEnabled } from "@/lib/contact-guard";
 import { getContactsHidden, getPaymentCards } from "@/lib/data";
 import { env } from "@/lib/env";
 
@@ -66,6 +75,37 @@ export default async function AdminSettings() {
               <input type="checkbox" name="hidden" defaultChecked={contactsHidden} /> Kontaktlar yashirilsin (tavsiya etiladi)
             </label>
             <SubmitButton size="sm">Saqlash</SubmitButton>
+          </ActionForm>
+
+          <ActionForm action={adminTestContacts} className="card card-solid space-y-3 p-6">
+            <div>
+              <h2 className="text-lg font-medium">AI tekshiruv (Gemini)</h2>
+              <p className="mt-1 text-sm text-muted">
+                Oddiy filtr ushlay olmaydigan hiylalarni ham yashiradi: so&apos;z bilan yozilgan raqam (&quot;to&apos;qson bir...&quot;), bir necha
+                xabarga bo&apos;lib yuborilgan raqam, &quot;@&quot; siz nik (&quot;tg: ali_montaj&quot;), &quot;telegramda ismim bilan toping&quot;. Faqat
+                shubhali xabarlar AI&apos;ga yuboriladi; AI ishlamay qolsa chat oddiy filtr bilan davom etadi.
+              </p>
+              <p className="mt-2 text-sm">
+                Holat:{" "}
+                {contactAiEnabled() ? (
+                  <span className="font-medium text-success">yoqilgan ({env.gemini.model})</span>
+                ) : (
+                  <span className="text-muted">o&apos;chiq — .env ga GEMINI_API_KEY qo&apos;shing (aistudio.google.com → Get API key)</span>
+                )}
+                {!contactsHidden && <span className="text-muted"> · «Kontaktlar yashirilsin» o&apos;chiq bo&apos;lsa, chat tekshirilmaydi</span>}
+              </p>
+            </div>
+            <textarea
+              name="text"
+              required
+              rows={2}
+              maxLength={2000}
+              placeholder="Menga telegramdan yozing: ali_montaj, nomer to'qson bir 123..."
+              className="input min-h-20 py-3"
+            />
+            <SubmitButton size="sm" variant="ghost">
+              Xabarni sinash
+            </SubmitButton>
           </ActionForm>
 
           <ActionForm action={adminSaveCards} className="card card-solid space-y-4 p-6">

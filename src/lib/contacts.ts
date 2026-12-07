@@ -7,7 +7,10 @@
  * Instagram/TikTok'dagi aniq video (reel, post) havolalari — bular "misol" va katta fayllar uchun kerak.
  */
 
-const MASK = "•••";
+export const MASK = "•••";
+
+/** Ketma-ket yashirilgan bo'laklarni bittaga qisqartirish: "••• , •••" → "•••" */
+export const collapseMasks = (s: string) => s.replace(/•••(?:[\s,;:]*•••)+/g, MASK);
 
 // Matndagi havolalar (sxemali yoki "domen.zona/yo'l" ko'rinishida) — ular alohida tekshiriladi:
 // ruxsat etilgan havola ichidagi uzun raqamlar (TikTok/Drive ID) telefon deb yashirilmaydi
@@ -54,7 +57,6 @@ export function maskContacts(input: string): { text: string; masked: boolean } {
     last = i + url.length;
   }
   out += maskPlain(input.slice(last), mark);
-  // Ketma-ket yashirilgan bo'laklarni bittaga qisqartiramiz
-  if (masked) out = out.replace(/•••(?:[\s,;:]*•••)+/g, MASK);
+  if (masked) out = collapseMasks(out);
   return { text: out, masked };
 }

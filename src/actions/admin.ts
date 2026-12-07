@@ -10,7 +10,8 @@ import { audit } from "@/lib/audit";
 import { destroyAllUserSessions } from "@/lib/auth/session";
 import { invalidate } from "@/lib/cache";
 import { formatUzs } from "@/lib/utils";
-import { MAX_PAYMENT_CARDS, PAYMENT_METHODS } from "@/lib/constants";
+import { CHAT, MAX_PAYMENT_CARDS, PAYMENT_METHODS } from "@/lib/constants";
+import { guardContacts } from "@/lib/contact-guard";
 import { env } from "@/lib/env";
 import { approvePayment, expireStalePayments, grantBoost, matchIncoming, parseAmounts, rejectPayment, removeBoost } from "@/lib/payments";
 import { recomputeEditorStats } from "@/lib/ranking";
@@ -244,6 +245,24 @@ export async function adminTestIncoming(_p: ActionState, fd: FormData): Promise<
     await audit({ actorId: user.id, actorLabel: user.email, action: "payment.auto", targetType: "payment", targetId: matched[0].paymentId, meta: { test: true }, ip });
     revalidatePath("/admin", "layout");
     return ok(matched.map((m) => `✅ Avto-tasdiqlandi: ${m.editor} — ${formatUzs(m.amount)} so'm. TOP yoqildi.`).join(" "));
+  });
+}
+
+/** Chat filtrini sinash: xabar saytdagi chatga yozilgandek tekshiriladi (regex + AI), natija ko'rsatiladi */
+export async function adminTestContacts(_p: ActionState, fd: FormData): Promise<ActionState> {
+  return guarded({ key: "adm-contacts-test", admin: true, limit: 30 }, async () => {
+    const text = str(fd, "text").slice(0, CHAT.maxLength);
+    if (!text) return fail("Xabar matnini yozing");
+    const r = await guardContacts(text);
+    const how = {
+      off: "AI o'chiq (GEMINI_API_KEY yo'q) — faqat oddiy filtr",
+      skipped: "AI chaqirilmadi: xabarda shubhali belgi yo'q",
+      clean: "AI tekshirdi: kontakt yo'q",
+      hidden: "AI kontaktni topdi",
+      error: "AI javob bermadi (kalit, limit yoki tarmoq) — server logida [contact-ai] qatorini qarang",
+    }[r.ai];
+    const line = `${r.masked ? "🔒" : "✅"} «${r.text}» — ${how}`;
+    return r.ai === "error" ? fail(line) : ok(line);
   });
 }
 

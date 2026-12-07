@@ -8,7 +8,7 @@ import { db } from "@/db";
 import { orderFiles, orderMessages, orders, users } from "@/db/schema";
 import type { ActionState } from "@/lib/action-types";
 import { CHAT, ORDER_FILES } from "@/lib/constants";
-import { maskContacts } from "@/lib/contacts";
+import { guardContacts } from "@/lib/contact-guard";
 import { getContactsHidden } from "@/lib/data";
 import { env } from "@/lib/env";
 import { fmt, getLocale } from "@/lib/i18n";
@@ -19,7 +19,10 @@ import { fail, guarded, ok } from "./_helpers";
 
 const uuid = z.uuid();
 
-/** Loyiha xonasiga xabar. Kontaktlar (telefon, @username, t.me) yashiriladi — admin sozlamasi bo'yicha */
+/**
+ * Loyiha xonasiga xabar. Kontaktlar (telefon, @username, t.me) yashiriladi — admin sozlamasi bo'yicha;
+ * GEMINI_API_KEY bo'lsa shubhali xabarlar AI bilan ham tekshiriladi (src/lib/contact-guard.ts)
+ */
 export async function sendRoomMessage(orderId: string, text: string): Promise<ActionState> {
   return guarded({ key: "room-msg", limit: 40 }, async ({ user, d }) => {
     if (!uuid.safeParse(orderId).success) return fail(d.errors.notFound);
@@ -32,7 +35,9 @@ export async function sendRoomMessage(orderId: string, text: string): Promise<Ac
     if (!acc || (acc.role !== "client" && acc.role !== "editor")) return fail(d.errors.notFound);
     if (!canWrite(acc.order)) return fail(d.errors.chatClosed);
 
-    const { text: safe, masked } = (await getContactsHidden()) ? maskContacts(body) : { text: body, masked: false };
+    const { text: safe, masked } = (await getContactsHidden())
+      ? await guardContacts(body, { orderId, authorId: user.id })
+      : { text: body, masked: false };
     const now = new Date();
     await db.insert(orderMessages).values({ orderId, authorId: user.id, body: safe, masked, createdAt: now });
     await db
