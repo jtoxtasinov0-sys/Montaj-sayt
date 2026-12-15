@@ -38,14 +38,16 @@
   --pastel-1: #efe1ee;
   --pastel-2: #dcf1e4;
   --pastel-3: #e3e1f6;
-  /* Taxlanadigan kartalar: faol — to'q ko'k-qora, navbatdagi — och kulrang */
-  --stack-on: #12142a;
-  --stack-on-2: #1f2147;
-  --stack-on-fg: #f4f4f8;
-  --stack-off: #e8e8eb;
-  --stack-off-fg: #2b2b33;
+  /* Taxlanadigan kartalar (FAQ): faol — qora (saytning asosiy rangi), navbatdagi — och kulrang */
+  --stack-on: #0a0a0a;
+  --stack-on-2: #1f1f1f;
+  --stack-on-fg: #f5f5f5;
+  --stack-off: #ececec;
+  --stack-off-fg: #2a2a2a;
   --shadow: none;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Eng tepadagi bo'lim yorliqlari qatori (Montaj Club | Videograf Club) */
+  --bar-h: 1.875rem;
   color-scheme: light;
 }
 
@@ -78,11 +80,12 @@
   --pastel-1: #2b2030;
   --pastel-2: #19291f;
   --pastel-3: #222136;
-  --stack-on: #13142b;
-  --stack-on-2: #1d1f44;
-  --stack-on-fg: #f4f4f8;
-  --stack-off: #1c1c22;
-  --stack-off-fg: #8a8a95;
+  /* Qora fonda faol karta to'q kulrang — ajralib tursin */
+  --stack-on: #141414;
+  --stack-on-2: #282828;
+  --stack-on-fg: #f5f5f5;
+  --stack-off: #1a1a1a;
+  --stack-off-fg: #8c8c8c;
   color-scheme: dark;
 }
 
@@ -529,6 +532,88 @@
     color: var(--bg);
   }
 
+  /* ============ Filtrlar paneli (FilterPanel) ============
+     Oq sahifadan ajralib turadi: kulrang panel, ichida oq yo'laklar va oq maydonlar, tanlangani — qora */
+  .filter-panel {
+    border-radius: 1.5rem;
+    background: var(--card-2);
+    padding: 0.5rem;
+  }
+  .filter-row {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.75rem 0.5rem;
+  }
+  .filter-row + .filter-row {
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 768px) {
+    .filter-panel {
+      padding: 0.75rem;
+    }
+    .filter-row {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+      align-items: center;
+      gap: 1.5rem;
+      padding-inline: 0.75rem;
+    }
+  }
+  .filter-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    background: var(--bg);
+  }
+  /* Telefonda uzun ro'yxat (yo'nalishlar) — bitta qator, yonga suriladi, chetlari so'nadi */
+  @media (max-width: 639px) {
+    .filter-track-scroll {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+      mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+    }
+    .filter-track-scroll::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.4rem;
+    padding-inline: 0.7rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  @media (min-width: 640px) {
+    .filter-pill {
+      padding-inline: 1rem;
+    }
+  }
+  /* Qidiruv formasi — panelning pastki qismi */
+  .filter-form {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    padding: 0.75rem 0.5rem 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 768px) {
+    .filter-form {
+      grid-template-columns: 1.6fr 1fr 1fr 1fr auto;
+      padding-inline: 0.75rem;
+    }
+  }
+
   /* Teskari panel: yorug'da qora blok, qorong'ida oq blok */
   .panel-invert {
     background: var(--invert-bg);
@@ -542,38 +627,28 @@
     --primary-fg: var(--invert-bg);
   }
 
-  /* Gemini'da chizilgan ingichka ikonka (<GlyphIcon>). Yo'llar pathLength="1" — chizilish animatsiyasi uchun.
-     stroke-width yo'lning ichki koordinatalarida (0.1 masshtab): ~48px ikonkada ≈ 1px chiziq. */
+  /* Gemini'da chizilgan chiziqli ikonka (<GlyphIcon>). Ikonka — to'ldirilgan shakl; ustidan xuddi shu rangdagi
+     kontur (stroke) chiziqlarni biroz qalinlashtiradi. Animatsiyasiz, shunchaki turadi.
+     stroke-width yo'lning ichki koordinatalarida (0.1 masshtab, ikonka o'lchami bilan birga o'sadi):
+     48px ikonkada 140 ≈ +0.65px. Yo'llar pathLength="1" — hero'dagi chizilish animatsiyasi uchun. */
   .glyph {
     flex-shrink: 0;
     overflow: visible;
     fill: currentColor;
     stroke: currentColor;
-    stroke-opacity: 0;
-    stroke-width: 100;
+    stroke-width: 140;
     stroke-linejoin: round;
+    stroke-linecap: round;
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
-    transition: transform 0.6s var(--ease-out);
   }
-  /* Ko'rinishga kirganda bir marta chiziladi */
-  [data-reveal][data-in=""] .glyph {
-    animation: glyph-draw 1.8s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--d, 0ms) + 150ms) backwards;
-  }
-  /* Sahifa ochilganda darhol ko'rinadigan katta ikonka (hero) — yuklanishda bir marta sekin chiziladi */
+  /* Hero: oddiy chizilish — kontur chiziq bo'ylab chiziladi, keyin ichi to'ladi va qalin chiziq bilan qoladi */
   .glyph-load .glyph {
-    animation: glyph-draw 2.6s cubic-bezier(0.45, 0, 0.25, 1) 0.4s backwards;
+    animation: glyph-ink 2.4s cubic-bezier(0.45, 0, 0.25, 1) 0.3s backwards;
   }
-  /* Almashish oldidan: ichi so'nadi, kontur chiziq bo'ylab o'chadi (HeroArt) */
+  /* Almashish oldidan sokin so'nadi (HeroArt) */
   .glyph-out .glyph {
-    animation: glyph-erase 0.75s cubic-bezier(0.55, 0, 0.75, 0.4) forwards;
-  }
-  /* Kursor olib borilganda: biroz ko'tariladi va qaytadan chiziladi (yuqoridagi qoidadan keyin — ustun turadi) */
-  .glyph-host:hover .glyph,
-  .glyph-host:focus-visible .glyph,
-  [data-reveal][data-in=""].glyph-host:hover .glyph {
-    transform: translateY(-3px);
-    animation: glyph-redraw 1.5s cubic-bezier(0.45, 0, 0.25, 1) both;
+    animation: glyph-fade 0.6s ease forwards;
   }
 
   /* ============ Hero: montaj taymlayni (chiziqlar chiziladi, pleyhed sekin yuradi) ============ */
@@ -631,28 +706,40 @@
 
 /* ============ Referens animatsiyalar (lusion.co, cuberto.com) ============ */
 @layer components {
-  /* ---- Tanlangan ishlar (lusion.co "Featured Work"): karta ochilib chiqadi, rasm skrollda kichrayib joyiga tushadi ---- */
+  /* ---- Yo'nalishlar (lusion.co "Featured Work"): karta ochilib chiqadi, 3D ikonka skrollda kichrayib joyiga tushadi ---- */
   .work-media {
     position: relative;
     overflow: hidden;
     border-radius: 1.25rem;
     background: var(--card-2);
     transform-origin: 50% 100%;
+    transition: background-color 0.5s var(--ease-out);
   }
   .work-zoom {
     position: absolute;
     inset: 0;
   }
-  .work-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* "Montaj jarayoni" suratlari oq-qora — saytning oq-qora uslubiga mos */
-    filter: grayscale(1);
-    transition: transform 1.2s var(--ease-out);
+  .work-3d {
+    width: 84%;
+    height: 84%;
+    object-fit: contain;
+    user-select: none;
+    transition: transform 0.9s var(--ease-out);
   }
-  .work:hover .work-img {
-    transform: scale(1.06);
+  @media (min-width: 768px) {
+    .work-3d {
+      width: 78%;
+      height: 78%;
+    }
+  }
+  /* Kursor olib borilganda karta biroz to'qlashadi, 3D ikonka yuqoriga ko'tariladi */
+  @media (hover: hover) {
+    .work:hover .work-media {
+      background: color-mix(in oklab, var(--card-2), var(--fg) 7%);
+    }
+    .work:hover .work-3d {
+      transform: translateY(-6px) scale(1.05);
+    }
   }
   /* Kursor olib borilganda nom oldida strelka chiqadi */
   .work-arrow {
@@ -716,7 +803,7 @@
     border-radius: inherit;
     opacity: 0;
     background: linear-gradient(160deg, var(--stack-on) 45%, var(--stack-on-2));
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
     transition: opacity 0.6s var(--stack-ease);
   }
   .stack-card.is-on::before {
@@ -907,57 +994,24 @@
     transform: translateX(0);
   }
 }
-/* Ikonka chizilishi: kontur chapdan-o'ngga chiziladi, keyin ichi to'ladi va kontur yo'qoladi */
-@keyframes glyph-draw {
+/* Hero ikonkasi: kontur chiziq bo'ylab chiziladi, keyin ichi to'ladi (kontur qoladi — chiziq qalinroq ko'rinadi) */
+@keyframes glyph-ink {
   0% {
     fill-opacity: 0;
-    stroke-opacity: 1;
     stroke-dashoffset: 1;
   }
-  65% {
+  62% {
     fill-opacity: 0;
-    stroke-opacity: 1;
     stroke-dashoffset: 0;
   }
   100% {
     fill-opacity: 1;
-    stroke-opacity: 0;
     stroke-dashoffset: 0;
   }
 }
-/* Xuddi shu, lekin boshqa nom — hoverda animatsiya har safar qaytadan boshlansin */
-@keyframes glyph-redraw {
-  0% {
-    fill-opacity: 0;
-    stroke-opacity: 1;
-    stroke-dashoffset: 1;
-  }
-  65% {
-    fill-opacity: 0;
-    stroke-opacity: 1;
-    stroke-dashoffset: 0;
-  }
-  100% {
-    fill-opacity: 1;
-    stroke-opacity: 0;
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes glyph-erase {
-  0% {
-    fill-opacity: 1;
-    stroke-opacity: 0;
-    stroke-dashoffset: 0;
-  }
-  30% {
-    fill-opacity: 0;
-    stroke-opacity: 1;
-    stroke-dashoffset: 0;
-  }
-  100% {
-    fill-opacity: 0;
-    stroke-opacity: 1;
-    stroke-dashoffset: -1;
+@keyframes glyph-fade {
+  to {
+    opacity: 0;
   }
 }
 @keyframes fade-up {
@@ -1060,6 +1114,222 @@ html[data-io] [data-reveal="line"]:not([data-in]) {
     background-color: var(--danger);
     border-color: var(--danger);
     color: #fff;
+  }
+}
+
+/* ============ Ikki bo'lim: yorliqlar qatori, parda, videograf "kamera" qatori ============ */
+@layer components {
+  /* Brauzer yorliqlari kabi: kulrang qator, ochiq bo'lim yorlig'i sahifa rangida va pastga qo'shilib ketadi */
+  .space-bar {
+    display: grid;
+    grid-template-rows: 1fr;
+    background: color-mix(in oklab, var(--fg) 7%, var(--bg));
+    transition: grid-template-rows 0.5s var(--ease-out);
+  }
+  .space-bar.is-collapsed {
+    grid-template-rows: 0fr;
+  }
+  .space-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: calc(var(--bar-h) - 0.3rem);
+    padding: 0 0.8rem;
+    border-radius: 0.6rem 0.6rem 0 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: var(--muted);
+    transition:
+      color 0.2s,
+      background-color 0.3s;
+  }
+  .space-tab svg {
+    opacity: 0.55;
+    transition: opacity 0.2s;
+  }
+  .space-tab:hover {
+    color: var(--fg);
+  }
+  .space-tab:hover svg,
+  .space-tab[aria-current] svg {
+    opacity: 1;
+  }
+  .space-tab[aria-current] {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  /* Yorliq pastki burchaklaridagi botiq egilishlar (Chrome yorlig'i kabi) */
+  .space-tab[aria-current]::before,
+  .space-tab[aria-current]::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    pointer-events: none;
+  }
+  .space-tab[aria-current]::before {
+    left: -0.6rem;
+    background: radial-gradient(circle at 0 0, transparent 0.6rem, var(--bg) calc(0.6rem + 0.5px));
+  }
+  .space-tab[aria-current]::after {
+    right: -0.6rem;
+    background: radial-gradient(circle at 100% 0, transparent 0.6rem, var(--bg) calc(0.6rem + 0.5px));
+  }
+
+  /* Bo'lim almashish pardasi: pastdan yopiladi, yangi sahifa ochilgach yuqoriga ochiladi */
+  .space-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--fg);
+    color: var(--bg);
+    animation: curtain-in 0.56s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+  .space-curtain[data-phase="out"] {
+    animation: curtain-out 0.7s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+  .space-curtain-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+    text-align: center;
+    animation: curtain-body 0.7s var(--ease-out) 0.18s both;
+  }
+  .space-curtain[data-phase="out"] .space-curtain-body {
+    animation: curtain-body-out 0.4s ease both;
+  }
+  /* Videograf belgisi: "REC" nuqtasi pardada sokin miltillaydi */
+  .space-curtain [data-rec] {
+    animation: rec-blink 1.1s steps(1, end) infinite;
+  }
+
+  /* Videograf Club hero: kamera displeyi qatori (montaj taymlayni o'rnida) — REC, taymkod, kadr burchaklari */
+  .vf {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: 4.6rem;
+    padding: 0 1.25rem;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.78rem;
+    color: var(--muted);
+    user-select: none;
+    animation: rv-fade 1s ease 0.5s both;
+  }
+  .vf::before,
+  .vf::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1.1rem;
+    border: 1px solid var(--muted);
+  }
+  .vf::before {
+    left: 0;
+    border-right: 0;
+    border-radius: 0.5rem 0 0 0.5rem;
+  }
+  .vf::after {
+    right: 0;
+    border-left: 0;
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+  .vf-rec {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--fg);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .vf-rec::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--fg);
+    animation: rec-blink 1.1s steps(1, end) infinite;
+  }
+  /* Taymkod: sekund va kadrlar CSS sanagich bilan yuradi (@property qo'llanmasa — 00 bo'lib turadi) */
+  .vf-tc {
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+    animation:
+      vf-sec 60s steps(60, end) infinite,
+      vf-frame 1s steps(25, end) infinite;
+    counter-reset: s var(--vf-s) f var(--vf-f);
+  }
+  .vf-tc::after {
+    content: "00:00:" counter(s, decimal-leading-zero) ":" counter(f, decimal-leading-zero);
+  }
+  .vf-meter {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--muted) 50%, transparent 0) 0 0 / 8px 1px repeat-x;
+    opacity: 0.7;
+  }
+}
+
+@property --vf-s {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --vf-f {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes vf-sec {
+  to {
+    --vf-s: 60;
+  }
+}
+@keyframes vf-frame {
+  to {
+    --vf-f: 25;
+  }
+}
+@keyframes rec-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes curtain-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes curtain-out {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes curtain-body {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes curtain-body-out {
+  to {
+    opacity: 0;
+    transform: translateY(-1rem);
   }
 }
 

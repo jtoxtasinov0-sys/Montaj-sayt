@@ -3,11 +3,13 @@ import Link from "next/link";
 import { CountUp } from "@/components/client-effects";
 import { EditorCard } from "@/components/editor-card";
 import { StackCards, type StackCardItem } from "@/components/home/stack-cards";
+import { LogoMark } from "@/components/logo";
 import { GlyphIcon, SplitText } from "@/components/motion";
 import type { PriceTier, PromotionPlan } from "@/db/schema";
 import { HOME_TOP_COUNT, TOP_ROTATE_MINUTES } from "@/lib/constants";
 import type { EditorCardData } from "@/lib/data";
 import { fmt, type Dict } from "@/lib/i18n";
+import { SPACE_CATALOG, SPACE_DEFAULT_SERVICE, SPACE_HOME, SPACE_JOBS, SPACE_NAME, type Space } from "@/lib/space";
 import { cn, formatUzs } from "@/lib/utils";
 
 type Css = React.CSSProperties & Record<`--${string}`, string | number>;
@@ -84,14 +86,14 @@ export function StatsStrip({ d, s }: { d: Dict; s: { editors: number; completed:
 }
 
 // ---------- Hozir eng ko'p tanlanayotganlar (TOP + reyting) ----------
-export function TopEditorsSection({ d, editors }: { d: Dict; editors: EditorCardData[] }) {
+export function TopEditorsSection({ d, editors, space = "edit" }: { d: Dict; editors: EditorCardData[]; space?: Space }) {
   return (
     <section data-rb-shape="a" className="container-x pt-28 sm:pt-40 lg:pt-52">
       <Rule className="mb-12" />
       <SectionHead
         title={d.topEditors.title}
         action={
-          <Link href="/editors" className="btn btn-ghost bg-bg">
+          <Link href={SPACE_CATALOG[space]} className="btn btn-ghost bg-bg">
             {d.common.viewAll} <ArrowRight className="h-4 w-4" />
           </Link>
         }
@@ -124,10 +126,12 @@ export function TiersSection({
   d,
   tiers,
   counts,
+  space = "edit",
 }: {
   d: Dict;
   tiers: PriceTier[];
   counts: Record<number, { editors: number; jobs: number }>;
+  space?: Space;
 }) {
   return (
     <section className="container-x pt-28">
@@ -159,10 +163,10 @@ export function TiersSection({
               </div>
             </div>
             <div className="mt-auto grid gap-2 sm:grid-cols-2">
-              <Link href={`/editors?tier=${t.id}`} className="btn btn-ghost btn-sm px-2 text-xs">
+              <Link href={`${SPACE_CATALOG[space]}?tier=${t.id}`} className="btn btn-ghost btn-sm px-2 text-xs">
                 {d.tiers.editorsLink}
               </Link>
-              <Link href={`/jobs?tier=${t.id}`} className="btn btn-primary btn-sm px-2 text-xs">
+              <Link href={`${SPACE_JOBS[space]}?tier=${t.id}`} className="btn btn-primary btn-sm px-2 text-xs">
                 {d.tiers.jobsLink}
               </Link>
             </div>
@@ -174,17 +178,18 @@ export function TiersSection({
 }
 
 // ---------- Montaj jarayoni (lusion.co "Featured Work" uslubi) ----------
-/** Gemini'da generatsiya qilingan realistik suratlar ("desk setup" uslubi): har bir yo'nalishda montaj qilayotgan montajorlar */
-const WORK_PHOTOS = [
-  { key: "reels", src: "/images/work/reels-v3.webp" },
-  { key: "youtube", src: "/images/work/youtube-v4.webp" },
-  { key: "color", src: "/images/work/color-v3.webp" },
-  { key: "motion", src: "/images/work/motion-v3.webp" },
-  { key: "podcast", src: "/images/work/podcast-v3.webp" },
-  { key: "ads", src: "/images/work/ads-v4.webp" },
-] as const;
+/**
+ * Har bir yo'nalish — o'z minimalist 3D ikonkasi bilan (public/images/work/*-3d-v2.webp). Gemini'da (gemini-3-pro-image)
+ * oq-qora "loy" uslubida chizilgan: oq va qora fondagi ikki varianti solishtirilib, haqiqiy shaffof fon (yumshoq soya bilan)
+ * olingan — oq va qora mavzuda ham kartaning o'z rangida turadi. Fayl o'zgarsa — yangi nom bering (brauzer keshi).
+ */
+const WORK_KEYS = {
+  edit: ["reels", "youtube", "color", "motion", "podcast", "ads"],
+  // Videograf Club — syomka qilinadigan yo'nalishlar (rang korreksiyasi va motion — montaj ishi)
+  video: ["reels", "youtube", "ads", "podcast"],
+} as const satisfies Record<Space, readonly (keyof Dict["categories"])[]>;
 
-export function ShowcaseSection({ d }: { d: Dict }) {
+export function ShowcaseSection({ d, space = "edit" }: { d: Dict; space?: Space }) {
   return (
     <section data-rb-shape="b" className="container-x pt-28 sm:pt-40 lg:pt-52">
       <Rule className="mb-12" />
@@ -192,33 +197,25 @@ export function ShowcaseSection({ d }: { d: Dict }) {
         title={d.showcase.title}
         subtitle={d.showcase.subtitle}
         action={
-          <Link href="/editors" className="btn btn-ghost bg-bg">
+          <Link href={SPACE_CATALOG[space]} className="btn btn-ghost bg-bg">
             {d.common.viewAll} <ArrowRight className="h-4 w-4" />
           </Link>
         }
       />
-      {/* Ikki ustun, o'ng ustun pastroqda (zinapoya) */}
-      <div className="grid gap-x-5 gap-y-12 md:grid-cols-2 md:gap-y-16">
-        {WORK_PHOTOS.map((it, i) => (
-          <Link key={it.key} href={`/editors?category=${it.key}`} className={cn("work group block", i % 2 === 1 && "md:mt-24")}>
-            <div className="work-media aspect-[16/9]">
-              <div className="work-zoom">
+      {/* Ikki ustun (telefonda ham — ikonkali kartalar ixcham), o'ng ustun pastroqda (zinapoya) */}
+      <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-5 md:gap-y-16">
+        {WORK_KEYS[space].map((key, i) => (
+          <Link key={key} href={`${SPACE_CATALOG[space]}?category=${key}`} className={cn("work group block", i % 2 === 1 && "mt-10 md:mt-24")}>
+            <div className="work-media aspect-square sm:aspect-[16/10] md:aspect-[16/9]">
+              <div className="work-zoom grid place-items-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={it.src}
-                  alt={fmt(d.showcase.alt, { category: d.categories[it.key] })}
-                  width={1376}
-                  height={774}
-                  loading="lazy"
-                  decoding="async"
-                  className="work-img"
-                />
+                <img src={`/images/work/${key}-3d-v2.webp`} alt="" width={640} height={640} loading="lazy" decoding="async" className="work-3d" />
               </div>
             </div>
-            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="flex min-w-0 items-center text-xl tracking-tight sm:text-2xl">
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:mt-4">
+              <h3 className="flex min-w-0 items-center text-lg tracking-tight sm:text-2xl">
                 <ArrowRight className="work-arrow h-[0.9em]" />
-                <span className="truncate">{d.categories[it.key]}</span>
+                <span className="truncate">{d.categories[key]}</span>
               </h3>
               <span className="text-xs text-muted">
                 {String(i + 1).padStart(2, "0")} · {d.showcase.see}
@@ -291,7 +288,7 @@ function HowCard({
       <p className="mt-5 max-w-md text-2xl leading-snug font-light tracking-tight sm:text-3xl">{lead}</p>
       <ol className="mt-8 flex-1">
         {steps.map((s, i) => (
-          <li key={s.t} className="glyph-host grid grid-cols-[3.25rem_1fr] items-start gap-4 border-t border-line py-5">
+          <li key={s.t} className="grid grid-cols-[3.25rem_1fr] items-start gap-4 border-t border-line py-5">
             <GlyphIcon name={icons[i]} className="h-12 w-12" />
             <div>
               <p className="flex items-baseline gap-2 text-lg font-medium tracking-tight">
@@ -314,7 +311,7 @@ function HowCard({
   );
 }
 
-export function HowItWorks({ d }: { d: Dict }) {
+export function HowItWorks({ d, space = "edit" }: { d: Dict; space?: Space }) {
   return (
     <section id="how" className="container-x scroll-mt-24 pt-28">
       <Rule className="mb-12" />
@@ -326,8 +323,8 @@ export function HowItWorks({ d }: { d: Dict }) {
           steps={d.how.client}
           icons={CLIENT_ICONS}
           ctas={[
-            { href: "/editors", label: d.how.clientCta, primary: true },
-            { href: "/orders/new", label: d.how.clientCta2 },
+            { href: SPACE_CATALOG[space], label: d.how.clientCta, primary: true },
+            { href: `/orders/new?service=${SPACE_DEFAULT_SERVICE[space]}`, label: d.how.clientCta2 },
           ]}
         />
         <HowCard
@@ -353,7 +350,7 @@ export function PromoSection({ d, plans }: { d: Dict; plans: PromotionPlan[] }) 
     <section id="tarif" className="container-x scroll-mt-24 pt-28">
       <Rule className="mb-12" />
       <div className="grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-20">
-        <div className="glyph-host" data-reveal>
+        <div data-reveal>
           <GlyphIcon name="e-top" className="h-16 w-16" />
           <h2 className="h-section mt-8 text-[clamp(2.4rem,5vw,4.4rem)] text-balance">
             <SplitText text={d.promo.title} />
@@ -417,6 +414,38 @@ export function FaqSection({ d }: { d: Dict }) {
       <Rule className="mb-12" />
       <SectionHead eyebrow="FAQ" title={d.faq.title} />
       <StackCards items={items} />
+    </section>
+  );
+}
+
+// ---------- Boshqa bo'limga taklif (Montaj Club ↔ Videograf Club) ----------
+/** Bosilganda parda bilan boshqa "saytga" o'tiladi (SpaceProvider). to — qaysi bo'limga chaqiradi */
+export function CrossSpaceSection({ d, to }: { d: Dict; to: Space }) {
+  const t = d.space.cross[to];
+  return (
+    <section className="container-x pt-28">
+      <Link
+        href={SPACE_HOME[to]}
+        data-reveal
+        className="panel-invert group relative flex flex-col gap-8 overflow-hidden rounded-[1.75rem] p-7 sm:p-12 md:flex-row md:items-end md:justify-between"
+      >
+        {/* Katta, xira belgi — bo'sh joyni to'ldiradi (kompyuterda) */}
+        <LogoMark
+          kind={to}
+          className="pointer-events-none absolute -top-16 -right-16 hidden h-80 w-80 opacity-[0.08] transition-transform duration-700 group-hover:-rotate-6 md:block"
+        />
+        <div className="relative max-w-xl">
+          <span className="inline-flex items-center gap-2.5 text-sm text-muted">
+            <LogoMark kind={to} className="h-6 w-6" /> {SPACE_NAME[to]}
+          </span>
+          <h2 className="h-section mt-6 text-[clamp(2.2rem,5vw,4rem)] text-balance">{t.title}</h2>
+          <p className="mt-4 max-w-md text-muted">{t.text}</p>
+        </div>
+        <span className="relative inline-flex shrink-0 items-center gap-3 self-start rounded-full bg-fg px-6 py-3.5 font-medium text-bg transition-transform duration-500 group-hover:-translate-y-1 md:self-auto">
+          {fmt(t.cta, { name: SPACE_NAME[to] })}
+          <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
+        </span>
+      </Link>
     </section>
   );
 }

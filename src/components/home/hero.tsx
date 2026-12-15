@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SplitText } from "@/components/motion";
 import { InstallAppButton } from "@/components/pwa";
 import type { Dict } from "@/lib/i18n";
+import { SPACE_CATALOG, type Space } from "@/lib/space";
 import { HeroArt } from "./hero-art";
 
 type Css = React.CSSProperties & Record<`--${string}`, string | number>;
@@ -39,16 +40,35 @@ function HeroTimeline() {
   );
 }
 
+/** Videograf Club: montaj taymlayni o'rnida — kamera displeyi (REC miltillaydi, taymkod yuradi) */
+function HeroViewfinder() {
+  return (
+    <div aria-hidden className="mt-10 sm:mt-12">
+      <div className="vf">
+        <span className="vf-rec">REC</span>
+        <span className="vf-tc" />
+        <span className="vf-meter" />
+        <span className="max-sm:hidden">4K · 25 fps</span>
+        <span>f/2.8</span>
+        <span className="max-sm:hidden">ISO 800</span>
+      </div>
+    </div>
+  );
+}
+
+/** Videograf Club hero illyustratsiyalari — kamera va klaper */
+const VIDEO_ART = ["h-camera", "h-clapper"];
+
 /**
  * Minimal hero (minimal.gallery uslubi): asosan matn, ortiqcha bezaksiz.
  * E'tibor tortuvchi detallar: o'ngda o'zini chizadigan ingichka illyustratsiya va pastda montaj taymlayni.
  */
-export function Hero({ d }: { d: Dict }) {
+export function Hero({ d, space = "edit" }: { d: Dict; space?: Space }) {
   return (
     <section className="container-x pt-32 pb-10 sm:pt-36">
       <div className="relative">
         {/* O'ng tomonda almashib turuvchi illyustratsiya (Gemini'da chizilgan). Telefonda joy tor — u yerda yashirin. */}
-        <HeroArt className="absolute top-0 right-0 hidden lg:block" />
+        <HeroArt art={space === "video" ? VIDEO_ART : undefined} className="absolute top-0 right-0 hidden lg:block" />
 
         <p className="eyebrow fade-up">{d.hero.badge}</p>
 
@@ -65,7 +85,7 @@ export function Hero({ d }: { d: Dict }) {
         </h1>
       </div>
 
-      <HeroTimeline />
+      {space === "video" ? <HeroViewfinder /> : <HeroTimeline />}
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="fade-up lg:col-span-6" style={{ animationDelay: "0.45s" }}>
@@ -78,7 +98,7 @@ export function Hero({ d }: { d: Dict }) {
           />
         </div>
         <div className="fade-up flex flex-wrap gap-3 lg:col-span-6 lg:justify-end" style={{ animationDelay: "0.55s" }}>
-          <Link href="/editors" className="btn btn-primary btn-lg pr-2.5">
+          <Link href={SPACE_CATALOG[space]} className="btn btn-primary btn-lg pr-2.5">
             {d.hero.ctaFind}
             <span className="btn-arrow !mr-0">
               <ArrowRight className="h-4 w-4" />

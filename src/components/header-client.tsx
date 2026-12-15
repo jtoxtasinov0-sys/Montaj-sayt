@@ -7,12 +7,20 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { pageScrollY, useScrollLock } from "@/lib/scroll-lock";
 import { cn } from "@/lib/utils";
+import { LogoMark } from "./logo";
+import type { Space } from "@/lib/space";
 import { PillTrack } from "./pill-track";
+import { SpaceBar, useSpace } from "./space-client";
 
 type NavItem = { href: string; label: string };
+/** Har bir bo'limning o'z menyusi */
+export type SpaceNav = Record<Space, NavItem[]>;
 
-/** Yuqori panel: tepada shaffof, skroll qilinganda fon va pastki ingichka chiziq paydo bo'ladi */
-export function HeaderShell({ children }: { children: React.ReactNode }) {
+/**
+ * Yuqori panel: tepada shaffof, skroll qilinganda fon va pastki ingichka chiziq paydo bo'ladi.
+ * Eng tepada — bo'lim yorliqlari (Montaj Club | Videograf Club), skroll qilinganda yig'iladi.
+ */
+export function HeaderShell({ children, bar }: { children: React.ReactNode; bar: { label: string; note: string } }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     // Menyu/video ochiq bo'lsa sahifa qulflangan (window.scrollY = 0) — header ko'rinishi o'zgarmasin
@@ -25,16 +33,18 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
     <header
       className={cn(
         "hdr-in fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled ? "glass border-x-0 border-t-0 py-2" : "border-b border-transparent py-4",
+        scrolled ? "glass border-x-0 border-t-0" : "border-b border-transparent",
       )}
     >
-      {children}
+      <SpaceBar label={bar.label} note={bar.note} collapsed={scrolled} />
+      <div className={cn("transition-[padding] duration-500", scrolled ? "py-2" : "py-4")}>{children}</div>
     </header>
   );
 }
 
-export function NavPills({ items }: { items: NavItem[] }) {
+export function NavPills({ nav }: { nav: SpaceNav }) {
   const path = usePathname();
+  const items = nav[useSpace()];
   return (
     <PillTrack className="hidden items-center gap-1 lg:flex">
       {items.map((it, i) => {
@@ -56,7 +66,21 @@ export function NavPills({ items }: { items: NavItem[] }) {
   );
 }
 
-export function MobileMenu({ items, footer, label }: { items: NavItem[]; footer: React.ReactNode; label: string }) {
+export function MobileMenu({
+  nav,
+  cross,
+  footer,
+  label,
+}: {
+  nav: SpaceNav;
+  /** Boshqa bo'limga o'tish tugmasi (har bir bo'lim uchun) */
+  cross: Record<Space, NavItem>;
+  footer: React.ReactNode;
+  label: string;
+}) {
+  const space = useSpace();
+  const items = nav[space];
+  const other = cross[space];
   const [open, setOpen] = useState(false);
   const [top, setTop] = useState(72);
   const btn = useRef<HTMLButtonElement>(null);
@@ -123,6 +147,10 @@ export function MobileMenu({ items, footer, label }: { items: NavItem[]; footer:
               ))}
             </nav>
             <div className="mt-8 flex flex-col gap-4 fade-up" style={{ animationDelay: `${items.length * 60}ms` }}>
+              {/* Boshqa bo'limga o'tish — bosilganda parda bilan "boshqa saytga" o'tadi */}
+              <Link href={other.href} className="btn btn-ghost btn-lg">
+                <LogoMark kind={space === "edit" ? "video" : "edit"} className="h-5 w-5" /> {other.label}
+              </Link>
               {footer}
             </div>
           </div>,

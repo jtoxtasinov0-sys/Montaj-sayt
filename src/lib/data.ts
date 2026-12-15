@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, gte, ilike, lt, ne, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, gte, ilike, inArray, lt, ne, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import {
   editorProfiles,
@@ -16,6 +16,7 @@ import {
 import { cached } from "@/lib/cache";
 import { DEFAULT_CARDS, LIMITS, TOP_ROTATE_MINUTES } from "@/lib/constants";
 import { expireBoosts } from "@/lib/ranking";
+import { SPACE_ROLE, SPACE_SERVICES, type Space } from "@/lib/space";
 import { escapeLike } from "@/lib/utils";
 
 // ---------------- sozlamalar ----------------
@@ -136,6 +137,10 @@ function topOrder() {
 }
 
 const visible = and(eq(editorProfiles.isPublished, true), eq(editorProfiles.isHidden, false))!;
+/** Profil shu turdagi mutaxassismi (montajor / videograf) */
+const hasRole = (role: string) => sql`${editorProfiles.roles} @> ARRAY[${role}]::text[]`;
+/** Bo'limdagi ko'rinadigan mutaxassislar; bo'limsiz — hammasi */
+const visibleIn = (space?: Space) => (space ? and(visible, hasRole(SPACE_ROLE[space]))! : visible);
 
 export async function listEditors(f: EditorFilters) {
   await expireBoosts();
@@ -151,7 +156,7 @@ export async function listEditors(f: EditorFilters) {
       if (tier) conds.push(tierRange(editorProfiles.priceFrom, tier));
     }
     if (f.category) conds.push(sql`${editorProfiles.categories} @> ARRAY[${f.category}]::text[]`);
-    if (f.role) conds.push(sql`${editorProfiles.roles} @> ARRAY[${f.role}]::text[]`);
+    if (f.role) conds.push(hasRole(f.role));
     if (f.level === "BEGINNER" || f.level === "MIDDLE" || f.level === "PRO") conds.push(eq(editorProfiles.level, f.level));
 
     const order =
@@ -182,14 +187,15 @@ export async function listEditors(f: EditorFilters) {
   });
 }
 
-export async function getTopEditors(limit = 8) {
+/** Bosh sahifadagi TOP + reyting ro'yxati; `space` — faqat shu bo'lim mutaxassislari */
+export async function getTopEditors(limit = 8, space?: Space) {
   await expireBoosts();
-  return cached(`editors:top:${limit}`, 30_000, async () => {
+  return cached(`editors:top:${limit}:${space ?? "all"}`, 30_000, async () => {
     const items = await db
       .select(cardColumns)
       .from(editorProfiles)
       .innerJoin(users, eq(users.id, editorProfiles.userId))
-      .where(visible)
+      .where(visibleIn(space))
       .orderBy(...topOrder())
       .limit(limit);
     return items as EditorCardData[];
@@ -240,7 +246,8 @@ export async function getEditorBySlug(slug: string) {
 }
 
 // ---------------- buyurtmalar ----------------
-export async function listOpenJobs(f: { tier?: number; category?: string; service?: string; page?: number }) {
+/** Ochiq buyurtmalar. `services` — bo'limdagi xizmat turlari (montaj bo'limi: edit + both, videograf: shoot + both) */
+export async function listOpenJobs(f: { tier?: number; category?: string; service?: string; services?: string[]; page?: number }) {
   return cached(`jobs:list:${JSON.stringify(f)}`, 15_000, async () => {
     const conds: SQL[] = [eq(orders.status, "OPEN"), eq(orders.isPublic, true)];
     if (f.tier) {
@@ -249,6 +256,7 @@ export async function listOpenJobs(f: { tier?: number; category?: string; servic
     }
     if (f.category) conds.push(eq(orders.category, f.category));
     if (f.service) conds.push(eq(orders.service, f.service));
+    if (f.services?.length) conds.push(inArray(orders.service, f.services));
     const page = Math.max(1, f.page ?? 1);
     const where = and(...conds);
     const [items, [{ total }]] = await Promise.all([
@@ -277,8 +285,9 @@ export async function listOpenJobs(f: { tier?: number; category?: string; servic
   });
 }
 
-export async function getTierCounts() {
-  return cached("jobs:tiercounts", 30_000, async () => {
+export async function getTierCounts(space?: Space) {
+  const jobsIn = space ? inArray(orders.service, SPACE_SERVICES[space]) : undefined;
+  return cached(`jobs:tiercounts:${space ?? "all"}`, 30_000, async () => {
     const tiers = await getTiers();
     const result: Record<number, { editors: number; jobs: number }> = {};
     await Promise.all(
@@ -287,11 +296,11 @@ export async function getTierCounts() {
           db
             .select({ n: sql<number>`count(*)::int` })
             .from(editorProfiles)
-            .where(and(visible, tierRange(editorProfiles.priceFrom, t))),
+            .where(and(visibleIn(space), tierRange(editorProfiles.priceFrom, t))),
           db
             .select({ n: sql<number>`count(*)::int` })
             .from(orders)
-            .where(and(eq(orders.status, "OPEN"), eq(orders.isPublic, true), tierRange(orders.budgetUsd, t))),
+            .where(and(eq(orders.status, "OPEN"), eq(orders.isPublic, true), tierRange(orders.budgetUsd, t), jobsIn)),
         ]);
         result[t.id] = { editors: e.n, jobs: j.n };
       }),
@@ -300,17 +309,22 @@ export async function getTierCounts() {
   });
 }
 
-export async function getHomeStats() {
-  return cached("stats:home", 60_000, async () => {
+export async function getHomeStats(space?: Space) {
+  return cached(`stats:home:${space ?? "all"}`, 60_000, async () => {
     const [[e], [o], [r]] = await Promise.all([
-      db.select({ n: sql<number>`count(*)::int` }).from(editorProfiles).where(visible),
+      db.select({ n: sql<number>`count(*)::int` }).from(editorProfiles).where(visibleIn(space)),
       db
         .select({
           completed: sql<number>`count(*) filter (where ${orders.status} = 'COMPLETED')::int`,
           onTime: sql<number>`count(*) filter (where ${orders.status} = 'COMPLETED' and ${orders.firstDeliveredAt} <= ${orders.deadline})::int`,
         })
-        .from(orders),
-      db.select({ avg: sql<number>`coalesce(avg(${reviews.rating}), 0)::float` }).from(reviews).where(eq(reviews.isHidden, false)),
+        .from(orders)
+        .where(space ? inArray(orders.service, SPACE_SERVICES[space]) : undefined),
+      db
+        .select({ avg: sql<number>`coalesce(avg(${reviews.rating}), 0)::float` })
+        .from(reviews)
+        .innerJoin(editorProfiles, eq(editorProfiles.id, reviews.editorId))
+        .where(and(eq(reviews.isHidden, false), space ? hasRole(SPACE_ROLE[space]) : undefined)),
     ]);
     return {
       editors: e.n,
@@ -344,8 +358,8 @@ export async function getRecentPortfolio(limit = 10) {
 }
 
 /** Bosh sahifadagi "Mijozlar fikri": yashirilmagan, 4★ va undan yuqori, mazmunli izohli so'nggi baholar */
-export async function getRecentReviews(limit = 6) {
-  return cached(`reviews:recent:${limit}`, 60_000, async () => {
+export async function getRecentReviews(limit = 6, space?: Space) {
+  return cached(`reviews:recent:${limit}:${space ?? "all"}`, 60_000, async () => {
     const rows = await db
       .select({
         id: reviews.id,
@@ -358,7 +372,14 @@ export async function getRecentReviews(limit = 6) {
       .from(reviews)
       .innerJoin(users, eq(users.id, reviews.authorId))
       .innerJoin(editorProfiles, eq(editorProfiles.id, reviews.editorId))
-      .where(and(eq(reviews.isHidden, false), gte(reviews.rating, 4), sql`length(${reviews.comment}) >= 20`))
+      .where(
+        and(
+          eq(reviews.isHidden, false),
+          gte(reviews.rating, 4),
+          sql`length(${reviews.comment}) >= 20`,
+          space ? hasRole(SPACE_ROLE[space]) : undefined,
+        ),
+      )
       .orderBy(desc(reviews.createdAt))
       .limit(limit);
     // Mijoz maxfiyligi: faqat ism va familiyaning bosh harfi ("Jasur T.")

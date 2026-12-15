@@ -1,24 +1,35 @@
 import { LayoutDashboard, Shield } from "lucide-react";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth/current";
-import { getDict, getLocale } from "@/lib/i18n";
+import { fmt, getDict, getLocale } from "@/lib/i18n";
+import { SPACE_CATALOG, SPACE_DEFAULT_SERVICE, SPACE_HOME, SPACE_HOW, SPACE_JOBS, SPACE_NAME, type Space } from "@/lib/space";
 import { Avatar } from "./avatar";
-import { HeaderShell, MobileMenu, NavPills } from "./header-client";
+import { HeaderShell, MobileMenu, NavPills, type SpaceNav } from "./header-client";
 import { InstallAppButton } from "./pwa";
 import { LangSwitcher } from "./lang-switcher";
 import { PresencePing } from "./presence-ping";
-import { Logo } from "./logo";
+import { SpaceLogo } from "./space-client";
 import { ThemeToggle } from "./theme-toggle";
 
 export async function SiteHeader() {
   const [d, locale, user] = await Promise.all([getDict(), getLocale(), getCurrentUser()]);
-  const items = [
-    { href: "/editors", label: d.nav.editors },
-    { href: "/videographers", label: d.nav.videographers },
-    { href: "/jobs", label: d.nav.jobs },
-    { href: "/#how", label: d.nav.how },
+  // Har bir bo'lim — o'z menyusi: Montaj Club'da montajorlar va montaj buyurtmalari, Videograf Club'da — syomka
+  const menu = (s: Space) => [
+    { href: SPACE_CATALOG[s], label: s === "video" ? d.nav.videographers : d.nav.editors },
+    { href: SPACE_JOBS[s], label: s === "video" ? d.video.jobs.title : d.nav.jobs },
+    { href: SPACE_HOW[s], label: d.nav.how },
     { href: "/dashboard/promote", label: d.nav.top },
   ];
+  const nav: SpaceNav = { edit: menu("edit"), video: menu("video") };
+  const postJob = (s: Space) => ({
+    href: `/orders/new?service=${SPACE_DEFAULT_SERVICE[s]}`,
+    label: s === "video" ? d.video.postJob : d.nav.postJob,
+  });
+  const mobileNav: SpaceNav = { edit: [...nav.edit, postJob("edit")], video: [...nav.video, postJob("video")] };
+  const cross = {
+    edit: { href: SPACE_HOME.video, label: fmt(d.space.cross.video.cta, { name: SPACE_NAME.video }) },
+    video: { href: SPACE_HOME.edit, label: fmt(d.space.cross.edit.cta, { name: SPACE_NAME.edit }) },
+  };
 
   const account = user ? (
     <div className="flex items-center gap-2">
@@ -43,11 +54,11 @@ export async function SiteHeader() {
   );
 
   return (
-    <HeaderShell>
+    <HeaderShell bar={{ label: d.space.nav, note: d.space.oneAccount }}>
       {user && <PresencePing />}
       <div className="container-x flex items-center justify-between gap-3">
-        <Logo />
-        <NavPills items={items} />
+        <SpaceLogo />
+        <NavPills nav={nav} />
         <div className="flex items-center gap-2">
           <div className="hidden md:block">
             <LangSwitcher current={locale} label={d.common.language} />
@@ -55,7 +66,8 @@ export async function SiteHeader() {
           <ThemeToggle label={d.common.theme} />
           {account}
           <MobileMenu
-            items={[...items, { href: "/orders/new", label: d.nav.postJob }]}
+            nav={mobileNav}
+            cross={cross}
             label={d.common.menu}
             footer={
               <>

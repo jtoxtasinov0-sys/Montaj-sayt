@@ -3,6 +3,8 @@
  * Nomni o'zgartirish uchun shu qatorni tahrirlang (yoki serverda NEXT_PUBLIC_SITE_NAME ni bering).
  */
 export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Montaj Club";
+/** Videograflar bo'limining nomi (lib/space.ts) — alohida sayt kabi ko'rinadi, ranglar bir xil */
+export const VIDEO_SITE_NAME = process.env.NEXT_PUBLIC_VIDEO_SITE_NAME || "Videograf Club";
 
 /** Bosh sahifadagi TOP montajorlar soni (TOP joylari soniga teng — to'lagan har bir montajor bosh sahifada ko'rinadi) */
 export const HOME_TOP_COUNT = 20;
