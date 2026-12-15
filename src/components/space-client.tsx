@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { SPACE_COOKIE, SPACE_HOME, SPACE_NAME, SPACES, spaceOfPath, type Space } from "@/lib/space";
 import { cn } from "@/lib/utils";
 import { LogoMark, Wordmark } from "./logo";
+import { PillTrack } from "./pill-track";
 
 const SpaceCtx = createContext<Space>("edit");
 
@@ -109,25 +110,59 @@ export function SpaceProvider({
   );
 }
 
+/** Bo'lim belgisi tugma ichida — matn rangini oladi (qora tugmada oq) */
+function SpaceIcon({ kind }: { kind: Space }) {
+  return (
+    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden>
+      {kind === "video" ? (
+        <>
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <circle cx="8" cy="8" r="3.6" fill="currentColor" />
+        </>
+      ) : (
+        <path d="M4.6 2.6 13 8l-8.4 5.4Z" fill="currentColor" />
+      )}
+    </svg>
+  );
+}
+
 /**
- * Eng yuqoridagi ingichka qator — brauzer yorliqlari kabi: "Montaj Club | Videograf Club".
- * Ochiq bo'lim yorlig'i sahifa rangida va pastdagi sahifaga qo'shilib ketadi. Skroll qilinganda yig'iladi.
+ * Eng tepadagi bo'lim tanlash qatori: ikki katta tugma "Montaj | Videograf" — tanlangani qora.
+ * Telefonda to'liq kenglikda (ikki teng yarim), kompyuterda markazda. Bosilganda qora shakl boshqa tugmaga
+ * suriladi va parda bilan boshqa bo'limga o'tiladi. Pastga skroll qilinganda yashirinadi, tepaga qaytganda chiqadi.
  */
-export function SpaceBar({ label, note, collapsed }: { label: string; note: string; collapsed?: boolean }) {
+export function SpaceBar({
+  label,
+  note,
+  names,
+  collapsed,
+}: {
+  label: string;
+  note: string;
+  names: Record<Space, string>;
+  collapsed?: boolean;
+}) {
   const space = useSpace();
   return (
     <div className={cn("space-bar", collapsed && "is-collapsed")}>
       <div className="min-h-0 overflow-hidden">
-        <div className="container-x flex h-[var(--bar-h)] items-end justify-between gap-4">
-          <nav aria-label={label} className="flex h-full items-end gap-1">
+        <div className="container-x grid h-[var(--bar-h)] items-center md:grid-cols-[1fr_auto_1fr] md:gap-6">
+          <span className="hidden text-xs text-muted md:block">{label}</span>
+          <PillTrack aria-label={label} className="space-switch">
             {SPACES.map((s) => (
-              <Link key={s} href={SPACE_HOME[s]} aria-current={s === space ? "true" : undefined} className="space-tab">
-                <LogoMark kind={s} className="h-4 w-4" />
-                {SPACE_NAME[s]}
+              <Link
+                key={s}
+                href={SPACE_HOME[s]}
+                data-pill
+                aria-current={s === space ? "page" : undefined}
+                className="pill-item space-switch-item"
+              >
+                <SpaceIcon kind={s} />
+                {names[s]}
               </Link>
             ))}
-          </nav>
-          <span className="hidden pb-[0.45rem] text-[0.72rem] text-muted sm:block">{note}</span>
+          </PillTrack>
+          <span className="hidden text-right text-xs text-muted md:block">{note}</span>
         </div>
       </div>
     </div>

@@ -11,7 +11,7 @@ Asosiy til — **o‘zbekcha**, qo‘shimcha — **ruscha** va **inglizcha**. Di
 | Buyurtmalar | `/jobs` — montaj (+ “syomka + montaj”) | `/videograf/jobs` — syomka (+ “syomka + montaj”) |
 | Buyurtma berish | `/orders/new?service=edit` | `/orders/new?service=shoot` |
 
-- Eng tepada brauzer yorliqlari kabi qator: **Montaj Club | Videograf Club**. Boshqa bo‘limga o‘tadigan har qanday havola bosilganda ekranni qora parda yopadi (unda yangi bo‘lim nomi) va yangi sahifa ochilgach parda ko‘tariladi — go‘yo boshqa saytga o‘tgandek (`src/components/space-client.tsx`).
+- Eng tepada ikki katta tugma: **Montaj | Videograf** (tanlangani qora; telefonda to‘liq kenglikda, pastga o‘qilganda yashirinadi, tepaga surilganda chiqadi). Boshqa bo‘limga o‘tadigan har qanday havola bosilganda ekranni qora parda yopadi (unda yangi bo‘lim nomi) va yangi sahifa ochilgach parda ko‘tariladi — go‘yo boshqa saytga o‘tgandek (`src/components/space-client.tsx`).
 - Har bir bo‘limning o‘z logotipi (▶ play / ● REC), menyusi, bosh sahifa matnlari, TOP ro‘yxati, statistikasi, narx bo‘limlari va baholari bor. Hisob bitta — ikkala ishni qiladigan mutaxassis ikkala katalogda ham ko‘rinadi.
 - Umumiy sahifalar (profil, buyurtma, kabinet, kirish) oxirgi ochilgan bo‘limda ko‘rinadi (cookie `space`).
 - Bo‘limlar va manzillar — `src/lib/space.ts`; Videograf Club matnlari — lug‘atdagi `video` (`src/lib/i18n/space.ts` → `forSpace`); nomi — `NEXT_PUBLIC_VIDEO_SITE_NAME` (standart: “Videograf Club”).

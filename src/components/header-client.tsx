@@ -20,11 +20,27 @@ export type SpaceNav = Record<Space, NavItem[]>;
  * Yuqori panel: tepada shaffof, skroll qilinganda fon va pastki ingichka chiziq paydo bo'ladi.
  * Eng tepada — bo'lim yorliqlari (Montaj Club | Videograf Club), skroll qilinganda yig'iladi.
  */
-export function HeaderShell({ children, bar }: { children: React.ReactNode; bar: { label: string; note: string } }) {
+export function HeaderShell({
+  children,
+  bar,
+}: {
+  children: React.ReactNode;
+  bar: { label: string; note: string; names: Record<Space, string> };
+}) {
   const [scrolled, setScrolled] = useState(false);
+  const [barHidden, setBarHidden] = useState(false);
   useEffect(() => {
     // Menyu/video ochiq bo'lsa sahifa qulflangan (window.scrollY = 0) — header ko'rinishi o'zgarmasin
-    const on = () => setScrolled(pageScrollY() > 12);
+    let lastY = pageScrollY();
+    const on = () => {
+      const y = pageScrollY();
+      setScrolled(y > 12);
+      // Bo'lim tugmalari: pastga o'qilganda yashirinadi (joy egallamaydi), tepaga surilganda yana chiqadi
+      if (y <= 12) setBarHidden(false);
+      else if (y > lastY + 8) setBarHidden(true);
+      else if (y < lastY - 8) setBarHidden(false);
+      if (Math.abs(y - lastY) > 8) lastY = y;
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -36,7 +52,7 @@ export function HeaderShell({ children, bar }: { children: React.ReactNode; bar:
         scrolled ? "glass border-x-0 border-t-0" : "border-b border-transparent",
       )}
     >
-      <SpaceBar label={bar.label} note={bar.note} collapsed={scrolled} />
+      <SpaceBar label={bar.label} note={bar.note} names={bar.names} collapsed={barHidden} />
       <div className={cn("transition-[padding] duration-500", scrolled ? "py-2" : "py-4")}>{children}</div>
     </header>
   );
