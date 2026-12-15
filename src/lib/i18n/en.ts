@@ -247,6 +247,8 @@ export const en: Dict = {
   },
   space: {
     tag: { edit: "The video editors platform", video: "The videographers platform" },
+    short: { edit: "Editing", video: "Videography" },
+    pick: "Choose a section",
     oneAccount: "One account for both clubs",
     nav: "Sections",
     cross: {

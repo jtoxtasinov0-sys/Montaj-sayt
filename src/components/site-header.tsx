@@ -54,7 +54,7 @@ export async function SiteHeader() {
   );
 
   return (
-    <HeaderShell bar={{ label: d.space.nav, note: d.space.oneAccount }}>
+    <HeaderShell bar={{ label: d.space.pick, note: d.space.oneAccount, names: d.space.short }}>
       {user && <PresencePing />}
       <div className="container-x flex items-center justify-between gap-3">
         <SpaceLogo />

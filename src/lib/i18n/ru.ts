@@ -249,6 +249,8 @@ export const ru: Dict = {
   },
   space: {
     tag: { edit: "Платформа монтажёров", video: "Платформа видеографов" },
+    short: { edit: "Монтаж", video: "Видеограф" },
+    pick: "Выберите раздел",
     oneAccount: "Один аккаунт — в обоих клубах",
     nav: "Разделы",
     cross: {

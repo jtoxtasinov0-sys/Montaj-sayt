@@ -252,6 +252,8 @@ export const uz = {
   /** Ikki bo'lim — Montaj Club va Videograf Club (lib/space.ts) */
   space: {
     tag: { edit: "Montajorlar platformasi", video: "Videograflar platformasi" },
+    short: { edit: "Montaj", video: "Videograf" },
+    pick: "Bo’limni tanlang",
     oneAccount: "Bitta hisob — ikkala klubda",
     nav: "Bo’limlar",
     /** Boshqa bo'limga taklif: kalit — qaysi bo'limga chaqiradi */

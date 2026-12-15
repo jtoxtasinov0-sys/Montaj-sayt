@@ -46,8 +46,8 @@
   --stack-off-fg: #2a2a2a;
   --shadow: none;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  /* Eng tepadagi bo'lim yorliqlari qatori (Montaj Club | Videograf Club) */
-  --bar-h: 1.875rem;
+  /* Eng tepadagi bo'lim tanlash qatori (Montaj | Videograf) */
+  --bar-h: 3.25rem;
   color-scheme: light;
 }
 
@@ -1119,65 +1119,48 @@ html[data-io] [data-reveal="line"]:not([data-in]) {
 
 /* ============ Ikki bo'lim: yorliqlar qatori, parda, videograf "kamera" qatori ============ */
 @layer components {
-  /* Brauzer yorliqlari kabi: kulrang qator, ochiq bo'lim yorlig'i sahifa rangida va pastga qo'shilib ketadi */
+  /* Bo'lim tanlash qatori: kulrang yo'lak, markazda oq "kapsula" ichida ikki tugma — tanlangani qora */
   .space-bar {
     display: grid;
     grid-template-rows: 1fr;
-    background: color-mix(in oklab, var(--fg) 7%, var(--bg));
-    transition: grid-template-rows 0.5s var(--ease-out);
+    background: color-mix(in oklab, var(--fg) 6%, var(--bg));
+    border-bottom: 1px solid var(--line);
+    transition: grid-template-rows 0.45s var(--ease-out);
   }
   .space-bar.is-collapsed {
     grid-template-rows: 0fr;
+    border-bottom-color: transparent;
   }
-  .space-tab {
-    position: relative;
+  .space-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    padding: 0.2rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--bg);
+  }
+  @media (min-width: 48rem) {
+    .space-switch {
+      width: 21rem;
+    }
+  }
+  .space-switch-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    height: calc(var(--bar-h) - 0.3rem);
-    padding: 0 0.8rem;
-    border-radius: 0.6rem 0.6rem 0 0;
-    font-size: 0.75rem;
-    font-weight: 500;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.35rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
     letter-spacing: -0.01em;
     white-space: nowrap;
-    color: var(--muted);
-    transition:
-      color 0.2s,
-      background-color 0.3s;
   }
-  .space-tab svg {
-    opacity: 0.55;
-    transition: opacity 0.2s;
-  }
-  .space-tab:hover {
+  /* Tanlanmagan tugma ham aniq ko'rinsin (kulrang emas, matn rangida) */
+  .space-switch .space-switch-item:not([data-on]) {
     color: var(--fg);
-  }
-  .space-tab:hover svg,
-  .space-tab[aria-current] svg {
-    opacity: 1;
-  }
-  .space-tab[aria-current] {
-    background: var(--bg);
-    color: var(--fg);
-  }
-  /* Yorliq pastki burchaklaridagi botiq egilishlar (Chrome yorlig'i kabi) */
-  .space-tab[aria-current]::before,
-  .space-tab[aria-current]::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    width: 0.6rem;
-    height: 0.6rem;
-    pointer-events: none;
-  }
-  .space-tab[aria-current]::before {
-    left: -0.6rem;
-    background: radial-gradient(circle at 0 0, transparent 0.6rem, var(--bg) calc(0.6rem + 0.5px));
-  }
-  .space-tab[aria-current]::after {
-    right: -0.6rem;
-    background: radial-gradient(circle at 100% 0, transparent 0.6rem, var(--bg) calc(0.6rem + 0.5px));
   }
 
   /* Bo'lim almashish pardasi: pastdan yopiladi, yangi sahifa ochilgach yuqoriga ochiladi */
