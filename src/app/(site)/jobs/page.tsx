@@ -1,12 +1,13 @@
 import { CalendarClock, MessageSquare, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FilterPanel, FilterPills, FilterRow } from "@/components/filter-panel";
 import { Empty, PageHero, Pagination } from "@/components/page-bits";
 import { CATEGORY_KEYS, SERVICES } from "@/lib/constants";
 import { getTiers, listOpenJobs, tierLabel } from "@/lib/data";
 import { fmt, getDict, getLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
-import { clampInt, cn, formatDate } from "@/lib/utils";
+import { clampInt, formatDate } from "@/lib/utils";
 
 type SP = { tier?: string; category?: string; service?: string; page?: string };
 
@@ -38,42 +39,44 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <PageHero title={d.jobs.title} subtitle={d.jobs.subtitle}>
-        <div className="flex flex-wrap items-center gap-2">
-          <Link href={qs({ tier: undefined, page: 1 })} className={cn("chip h-9 px-4 text-sm", !f.tier && "chip-primary")}>
-            {d.common.all}
-          </Link>
-          {tiers.map((t) => (
-            <Link key={t.id} href={qs({ tier: t.id, page: 1 })} className={cn("chip h-9 px-4 text-sm", f.tier === t.id && "chip-primary")}>
-              {tierLabel(t)}
-            </Link>
-          ))}
-          <Link href="/orders/new" className="btn btn-primary btn-sm ml-auto">
-            <Plus className="h-4 w-4" /> {d.jobs.post}
-          </Link>
-        </div>
+        <Link href="/orders/new" className="btn btn-primary">
+          <Plus className="h-4 w-4" /> {d.jobs.post}
+        </Link>
       </PageHero>
 
       <div className="container-x mt-8">
-        <div className="mb-3 flex flex-wrap gap-1.5">
-          <Link href={qs({ service: undefined, page: 1 })} className={cn("chip", !f.service && "chip-primary")}>
-            {d.common.all}
-          </Link>
-          {SERVICES.map((s) => (
-            <Link key={s} href={qs({ service: s, page: 1 })} className={cn("chip", f.service === s && "chip-primary")}>
-              {d.services[s]}
-            </Link>
-          ))}
-        </div>
-        <div className="mb-6 flex flex-wrap gap-1.5">
-          <Link href={qs({ category: undefined, page: 1 })} className={cn("chip", !f.category && "chip-primary")}>
-            {d.common.all}
-          </Link>
-          {CATEGORY_KEYS.map((c) => (
-            <Link key={c} href={qs({ category: c, page: 1 })} className={cn("chip", f.category === c && "chip-primary")}>
-              {d.categories[c]}
-            </Link>
-          ))}
-        </div>
+        {/* Filtrlar — sahifadan ajralgan alohida panel: narx bo'limi, kim kerak, yo'nalish */}
+        <FilterPanel className="fade-up mb-8 [animation-delay:.16s]">
+          <FilterRow label={d.editors.tier}>
+            <FilterPills
+              label={d.editors.tier}
+              cols={3}
+              options={[
+                { key: "all", href: qs({ tier: undefined, page: 1 }), label: d.common.all, on: !f.tier },
+                ...tiers.map((t) => ({ key: String(t.id), href: qs({ tier: t.id, page: 1 }), label: tierLabel(t), on: f.tier === t.id })),
+              ]}
+            />
+          </FilterRow>
+          <FilterRow label={d.order.service}>
+            <FilterPills
+              label={d.order.service}
+              cols={2}
+              options={[
+                { key: "all", href: qs({ service: undefined, page: 1 }), label: d.common.all, on: !f.service },
+                ...SERVICES.map((s) => ({ key: s, href: qs({ service: s, page: 1 }), label: d.services[s], on: f.service === s })),
+              ]}
+            />
+          </FilterRow>
+          <FilterRow label={d.editors.category}>
+            <FilterPills
+              label={d.editors.category}
+              options={[
+                { key: "all", href: qs({ category: undefined, page: 1 }), label: d.common.all, on: !f.category },
+                ...CATEGORY_KEYS.map((c) => ({ key: c, href: qs({ category: c, page: 1 }), label: d.categories[c], on: f.category === c })),
+              ]}
+            />
+          </FilterRow>
+        </FilterPanel>
 
         {res.items.length === 0 ? (
           <Empty>

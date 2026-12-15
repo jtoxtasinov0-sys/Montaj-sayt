@@ -48,9 +48,9 @@ export function SplitText({
 }
 
 /**
- * Gemini'da chizilgan ingichka chiziqli ikonka (public/images/icons/glyphs-v2.svg, potrace bilan vektorlashtirilgan).
- * Rangi matn rangidan — mavzu bilan almashadi. `.glyph-host` ichida bo'lsa, kursor olib borilganda ikonka
- * o'zini qaytadan chizadi (avval chiziq bo'ylab, keyin to'ladi); ko'rinishga kirganda ham bir marta chiziladi.
+ * Gemini'da chizilgan chiziqli ikonka (public/images/icons/glyphs-v2.svg, potrace bilan vektorlashtirilgan).
+ * Rangi matn rangidan — mavzu bilan almashadi. Animatsiyasiz, biroz qalinroq chiziq bilan shunchaki turadi;
+ * faqat hero'da (`.glyph-load` ichida) chiziq bo'ylab bir marta o'zini chizadi.
  */
 export function GlyphIcon({ name, className }: { name: string; className?: string }) {
   return (

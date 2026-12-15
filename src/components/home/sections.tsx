@@ -174,15 +174,8 @@ export function TiersSection({
 }
 
 // ---------- Montaj jarayoni (lusion.co "Featured Work" uslubi) ----------
-/** Gemini'da generatsiya qilingan realistik suratlar ("desk setup" uslubi): har bir yo'nalishda montaj qilayotgan montajorlar */
-const WORK_PHOTOS = [
-  { key: "reels", src: "/images/work/reels-v3.webp" },
-  { key: "youtube", src: "/images/work/youtube-v4.webp" },
-  { key: "color", src: "/images/work/color-v3.webp" },
-  { key: "motion", src: "/images/work/motion-v3.webp" },
-  { key: "podcast", src: "/images/work/podcast-v3.webp" },
-  { key: "ads", src: "/images/work/ads-v4.webp" },
-] as const;
+/** Har bir yo'nalish — o'z ikonkasi bilan (Gemini'da chizilgan, glyphs-v2.svg dagi nomlar yo'nalish kalitlari bilan bir xil) */
+const WORK_KEYS = ["reels", "youtube", "color", "motion", "podcast", "ads"] as const;
 
 export function ShowcaseSection({ d }: { d: Dict }) {
   return (
@@ -197,28 +190,19 @@ export function ShowcaseSection({ d }: { d: Dict }) {
           </Link>
         }
       />
-      {/* Ikki ustun, o'ng ustun pastroqda (zinapoya) */}
-      <div className="grid gap-x-5 gap-y-12 md:grid-cols-2 md:gap-y-16">
-        {WORK_PHOTOS.map((it, i) => (
-          <Link key={it.key} href={`/editors?category=${it.key}`} className={cn("work group block", i % 2 === 1 && "md:mt-24")}>
-            <div className="work-media aspect-[16/9]">
-              <div className="work-zoom">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={it.src}
-                  alt={fmt(d.showcase.alt, { category: d.categories[it.key] })}
-                  width={1376}
-                  height={774}
-                  loading="lazy"
-                  decoding="async"
-                  className="work-img"
-                />
+      {/* Ikki ustun (telefonda ham — ikonkali kartalar ixcham), o'ng ustun pastroqda (zinapoya) */}
+      <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-5 md:gap-y-16">
+        {WORK_KEYS.map((key, i) => (
+          <Link key={key} href={`/editors?category=${key}`} className={cn("work group block", i % 2 === 1 && "mt-10 md:mt-24")}>
+            <div className="work-media aspect-square sm:aspect-[16/10] md:aspect-[16/9]">
+              <div className="work-zoom grid place-items-center">
+                <GlyphIcon name={key} className="work-glyph h-[54%] w-[54%] md:h-[46%] md:w-[46%]" />
               </div>
             </div>
-            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="flex min-w-0 items-center text-xl tracking-tight sm:text-2xl">
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:mt-4">
+              <h3 className="flex min-w-0 items-center text-lg tracking-tight sm:text-2xl">
                 <ArrowRight className="work-arrow h-[0.9em]" />
-                <span className="truncate">{d.categories[it.key]}</span>
+                <span className="truncate">{d.categories[key]}</span>
               </h3>
               <span className="text-xs text-muted">
                 {String(i + 1).padStart(2, "0")} · {d.showcase.see}
@@ -291,7 +275,7 @@ function HowCard({
       <p className="mt-5 max-w-md text-2xl leading-snug font-light tracking-tight sm:text-3xl">{lead}</p>
       <ol className="mt-8 flex-1">
         {steps.map((s, i) => (
-          <li key={s.t} className="glyph-host grid grid-cols-[3.25rem_1fr] items-start gap-4 border-t border-line py-5">
+          <li key={s.t} className="grid grid-cols-[3.25rem_1fr] items-start gap-4 border-t border-line py-5">
             <GlyphIcon name={icons[i]} className="h-12 w-12" />
             <div>
               <p className="flex items-baseline gap-2 text-lg font-medium tracking-tight">
@@ -353,7 +337,7 @@ export function PromoSection({ d, plans }: { d: Dict; plans: PromotionPlan[] }) 
     <section id="tarif" className="container-x scroll-mt-24 pt-28">
       <Rule className="mb-12" />
       <div className="grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-20">
-        <div className="glyph-host" data-reveal>
+        <div data-reveal>
           <GlyphIcon name="e-top" className="h-16 w-16" />
           <h2 className="h-section mt-8 text-[clamp(2.4rem,5vw,4.4rem)] text-balance">
             <SplitText text={d.promo.title} />

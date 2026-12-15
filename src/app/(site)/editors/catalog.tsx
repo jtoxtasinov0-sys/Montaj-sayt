@@ -1,11 +1,12 @@
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
 import { EditorCard } from "@/components/editor-card";
+import { FilterPanel, FilterPills, FilterRow } from "@/components/filter-panel";
 import { Empty, PageHero, Pagination } from "@/components/page-bits";
 import { CATEGORY_KEYS, LEVELS, ROLES } from "@/lib/constants";
 import { getTiers, listEditors, tierLabel } from "@/lib/data";
 import { fmt, getDict, getLocale } from "@/lib/i18n";
-import { clampInt, cn } from "@/lib/utils";
+import { clampInt } from "@/lib/utils";
 
 type SP = { q?: string; tier?: string; category?: string; level?: string; role?: string; sort?: string; page?: string };
 
@@ -38,87 +39,90 @@ export async function Catalog({ sp }: { sp: SP }) {
     return `${base}${s ? `?${s}` : ""}`;
   };
 
+  const filtered = Boolean(filters.q || filters.category || filters.level || filters.tier);
+
   return (
     <>
       <PageHero
         title={filters.role === "videographer" ? d.editors.titleVideographers : filters.role === "editor" ? d.editors.titleEditors : d.editors.title}
         subtitle={filters.role === "videographer" ? d.editors.subtitleVideographers : d.editors.subtitle}
-      >
-        {/* Kim kerak: montajor yoki videograf */}
-        <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={d.editors.role}>
-          <Link href={qs({ role: undefined, page: 1 })} className={cn("chip h-10 px-5 text-sm", !filters.role && "chip-primary")}>
-            {d.common.all}
-          </Link>
-          {ROLES.map((r) => (
-            <Link key={r} href={qs({ role: r, page: 1 })} className={cn("chip h-10 px-5 text-sm", filters.role === r && "chip-primary")}>
-              {d.rolesPlural[r]}
-            </Link>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link href={qs({ tier: undefined, page: 1 })} className={cn("chip h-9 px-4 text-sm", !filters.tier && "chip-primary")}>
-            {d.common.all}
-          </Link>
-          {tiers.map((t) => (
-            <Link
-              key={t.id}
-              href={qs({ tier: t.id, page: 1 })}
-              className={cn("chip h-9 px-4 text-sm", filters.tier === t.id && "chip-primary")}
-            >
-              {tierLabel(t)}
-            </Link>
-          ))}
-        </div>
-      </PageHero>
+      />
 
       <div className="container-x mt-8">
-        <form method="get" action="/editors" className="card grid gap-3 p-3 md:grid-cols-[1.6fr_1fr_1fr_1fr_auto]">
-          {filters.tier && <input type="hidden" name="tier" value={filters.tier} />}
-          {filters.role && <input type="hidden" name="role" value={filters.role} />}
-          <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
-            <input
-              name="q"
-              defaultValue={filters.q}
-              placeholder={d.editors.searchPlaceholder}
-              maxLength={60}
-              className="input pl-10"
-              aria-label={d.common.search}
+        {/* Filtrlar — sahifadan ajralgan alohida panel: kim kerak, narx bo'limi, qidiruv */}
+        <FilterPanel className="fade-up [animation-delay:.16s]">
+          <FilterRow label={d.editors.role}>
+            <FilterPills
+              label={d.editors.role}
+              cols={3}
+              options={[
+                { key: "all", href: qs({ role: undefined, page: 1 }), label: d.common.all, on: !filters.role },
+                ...ROLES.map((r) => ({ key: r, href: qs({ role: r, page: 1 }), label: d.rolesPlural[r], on: filters.role === r })),
+              ]}
             />
-          </div>
-          <select name="category" defaultValue={filters.category ?? ""} className="input select-pick" aria-label={d.editors.category}>
-            <option value="">{d.editors.category}: {d.common.all}</option>
-            {CATEGORY_KEYS.map((c) => (
-              <option key={c} value={c}>
-                {d.categories[c]}
-              </option>
-            ))}
-          </select>
-          <select name="level" defaultValue={filters.level ?? ""} className="input select-pick" aria-label={d.editors.level}>
-            <option value="">{d.editors.level}: {d.common.all}</option>
-            {LEVELS.map((l) => (
-              <option key={l} value={l}>
-                {d.levels[l]}
-              </option>
-            ))}
-          </select>
-          <select name="sort" defaultValue={filters.sort ?? "top"} className="input select-pick" aria-label={d.editors.sort}>
-            <option value="top">{d.editors.sortTop}</option>
-            <option value="rating">{d.editors.sortRating}</option>
-            <option value="new">{d.editors.sortNew}</option>
-            <option value="price_asc">{d.editors.sortPriceAsc}</option>
-            <option value="price_desc">{d.editors.sortPriceDesc}</option>
-          </select>
-          <button className="btn btn-primary">
-            <SlidersHorizontal className="h-4 w-4" /> {d.common.apply}
-          </button>
-        </form>
+          </FilterRow>
+          <FilterRow label={d.editors.tier}>
+            <FilterPills
+              label={d.editors.tier}
+              cols={3}
+              options={[
+                { key: "all", href: qs({ tier: undefined, page: 1 }), label: d.common.all, on: !filters.tier },
+                ...tiers.map((t) => ({ key: String(t.id), href: qs({ tier: t.id, page: 1 }), label: tierLabel(t), on: filters.tier === t.id })),
+              ]}
+            />
+          </FilterRow>
 
-        <div className="mt-8 mb-4 flex items-center justify-between text-sm text-muted">
-          <span>{fmt(d.editors.results, { n: res.total })}</span>
-          {(filters.q || filters.category || filters.level || filters.tier) && (
-            <Link href={qs({ q: undefined, category: undefined, level: undefined, tier: undefined, sort: undefined, page: 1 })} className="hover:text-fg">
-              {d.common.reset}
+          <form method="get" action="/editors" className="filter-form">
+            {filters.tier && <input type="hidden" name="tier" value={filters.tier} />}
+            {filters.role && <input type="hidden" name="role" value={filters.role} />}
+            <div className="relative">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
+              <input
+                name="q"
+                defaultValue={filters.q}
+                placeholder={d.editors.searchPlaceholder}
+                maxLength={60}
+                className="input pl-10"
+                aria-label={d.common.search}
+              />
+            </div>
+            <select name="category" defaultValue={filters.category ?? ""} className="input select-pick" aria-label={d.editors.category}>
+              <option value="">{d.editors.category}: {d.common.all}</option>
+              {CATEGORY_KEYS.map((c) => (
+                <option key={c} value={c}>
+                  {d.categories[c]}
+                </option>
+              ))}
+            </select>
+            <select name="level" defaultValue={filters.level ?? ""} className="input select-pick" aria-label={d.editors.level}>
+              <option value="">{d.editors.level}: {d.common.all}</option>
+              {LEVELS.map((l) => (
+                <option key={l} value={l}>
+                  {d.levels[l]}
+                </option>
+              ))}
+            </select>
+            <select name="sort" defaultValue={filters.sort ?? "top"} className="input select-pick" aria-label={d.editors.sort}>
+              <option value="top">{d.editors.sortTop}</option>
+              <option value="rating">{d.editors.sortRating}</option>
+              <option value="new">{d.editors.sortNew}</option>
+              <option value="price_asc">{d.editors.sortPriceAsc}</option>
+              <option value="price_desc">{d.editors.sortPriceDesc}</option>
+            </select>
+            <button className="btn btn-primary h-[2.9rem]">
+              <SlidersHorizontal className="h-4 w-4" /> {d.common.apply}
+            </button>
+          </form>
+        </FilterPanel>
+
+        <div className="mt-8 mb-4 flex min-h-9 items-center justify-between gap-4">
+          <span className="text-sm text-muted">{fmt(d.editors.results, { n: res.total })}</span>
+          {filtered && (
+            <Link
+              href={qs({ q: undefined, category: undefined, level: undefined, tier: undefined, sort: undefined, page: 1 })}
+              className="btn btn-ghost btn-sm"
+            >
+              <X className="h-3.5 w-3.5" /> {d.common.reset}
             </Link>
           )}
         </div>

@@ -160,7 +160,6 @@ export const uz = {
     title: "Montaj jarayoni",
     subtitle: "Har bir yo’nalishda o’z ishini biladigan montajorlar.",
     see: "Montajorlarni ko’rish",
-    alt: "{category} — montaj jarayoni",
   },
   reviewsSection: {
     title: "Mijozlar bizga ishonadi",

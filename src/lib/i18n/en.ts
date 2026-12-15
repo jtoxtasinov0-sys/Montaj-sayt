@@ -156,7 +156,6 @@ export const en: Dict = {
     title: "Behind the edit",
     subtitle: "Editors who know their craft, in every category.",
     see: "See editors",
-    alt: "{category} — editing in progress",
   },
   reviewsSection: {
     title: "Trusted by our clients",

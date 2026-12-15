@@ -120,8 +120,10 @@ export function PillTrack({
         if (pressed.current !== t) press(t);
         const newTab = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
         const href = t.getAttribute("href");
-        // Boshqa sahifaga o'tadigan havola yoki tugma — yangi sahifa ochilguncha qora turadi
-        const leaves = !newTab && (href ? new URL(href, location.href).pathname !== location.pathname : t.tagName === "BUTTON");
+        // Boshqa sahifaga (yoki shu sahifaning boshqa filtriga: ?role=…) o'tadigan havola yoki tugma —
+        // yangi sahifa ochilguncha qora turadi
+        const to = href ? new URL(href, location.href) : null;
+        const leaves = !newTab && (to ? to.pathname + to.search !== location.pathname + location.search : t.tagName === "BUTTON");
         release(leaves ? 8000 : 350);
       }}
     >
