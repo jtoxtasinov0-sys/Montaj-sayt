@@ -64,6 +64,13 @@
       "when": 1795308879638,
       "tag": "0008_order_room_videographers",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797313393747,
+      "tag": "0009_trim_software",
+      "breakpoints": true
     }
   ]
 }

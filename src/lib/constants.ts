@@ -38,12 +38,8 @@ export const SOFTWARE = [
   "Premiere Pro",
   "After Effects",
   "DaVinci Resolve",
-  "Final Cut Pro",
   "CapCut",
-  "Photoshop",
-  "Cinema 4D",
   "Blender",
-  "Alight Motion",
   "VN",
 ] as const;
 
