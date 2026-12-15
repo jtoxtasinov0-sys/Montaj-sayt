@@ -58,9 +58,6 @@ export function StatusBadge({ status, label, className }: { status: string; labe
     CANCELLED: "text-danger border-danger/40",
     APPROVED: "bg-fg text-bg border-transparent",
     REJECTED: "text-danger border-danger/40",
-    // Tanlov: g'oliblar tanlanmoqda — ramka, yakunlangan — bo'yalgan
-    JUDGING: "text-fg border-fg",
-    DONE: "bg-fg text-bg border-transparent",
   };
   return <span className={cn("chip", tone[status], className)}>{label}</span>;
 }

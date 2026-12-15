@@ -33,12 +33,6 @@ Asosiy til — **o‘zbekcha**, qo‘shimcha — **ruscha** va **inglizcha**. Di
   - **Avtomatik tasdiqlash:** kartaga aynan shu summa tushgani haqidagi bank xabari kelsa — TOP o‘zi yoqiladi, chek shart emas (pastda “Avtomatik to‘lov”). Chek — faqat zaxira yo‘l (admin qo‘lda tekshiradi)
 - Profil rasmi: kabinetda rasm ustiga bosib almashtiriladi, doira ichida surib/kattalashtirib kesiladi
 
-**Tanlovlar (blogerlar uchun)** — `/contests`, Montaj Club’da
-- Bloger uzun videosi havolasini, talablarni, nechta ish tanlashini va har biriga mukofotni ($) yozadi
-- Xohlagan montajor reels qilib havolasini yuboradi (bitta tanlovga 10 tagacha). Havolani faqat bloger ko‘radi, izohdagi telefon/Telegram yashiriladi
-- Bloger yoqqanlarini “Tanlash” bilan belgilaydi — har bir g‘olib bilan **buyurtma** ochiladi (ish “topshirilgan” holatda): qabul qilish, qayta ishlash, baho va mukofot to‘lovi — loyiha xonasida. Kerakli soni tanlansa, tanlov o‘zi yakunlanadi
-- Montajorga Telegram bot orqali: “Ishingiz tanlovda tanlandi”; blogerga: “Tanlovingizga yangi ish”
-
 **Mijozlar uchun**
 - Montajor katalogi: narx bo‘limi, yo‘nalish, daraja, qidiruv, saralash
 - Har bir bo‘limning o‘z katalogi: Montaj Club — montajorlar, Videograf Club — videograflar

@@ -78,8 +78,6 @@ const T: Record<string, Record<Lang, string>> = {
   completed: { uz: "🏁 Buyurtma yakunlandi", ru: "🏁 Заказ завершён", en: "🏁 Order completed" },
   declined: { uz: "❌ Mutaxassis buyurtmani rad etdi", ru: "❌ Специалист отклонил заказ", en: "❌ The specialist declined the order" },
   cancelled: { uz: "❌ Buyurtma bekor qilindi", ru: "❌ Заказ отменён", en: "❌ The order was cancelled" },
-  contest_won: { uz: "🏆 Ishingiz tanlovda tanlandi!", ru: "🏆 Вашу работу выбрали в конкурсе!", en: "🏆 Your entry was picked in a contest!" },
-  contest_entry: { uz: "📥 Tanlovingizga yangi ish", ru: "📥 Новая работа в вашем конкурсе", en: "📥 New entry in your contest" },
   // ---- botga fayl/xabar tashlash (Telegram orqali material almashish) ----
   selected: {
     uz: "📂 «{title}» buyurtmasi tanlandi.\nVideo, rasm, hujjat (2 GB gacha) yoki xabarni shu yerga tashlang — {other}ga o’zim yetkazaman. Bir-biringizning Telegramingiz ko’rinmaydi.",
@@ -143,31 +141,7 @@ async function sendTo(user: { id: string; tgChatId: number | null; locale: strin
   }
 }
 
-export type OrderEvent =
-  | "message"
-  | "file"
-  | "order_new"
-  | "proposal"
-  | "accepted"
-  | "chosen"
-  | "delivered"
-  | "revision"
-  | "completed"
-  | "declined"
-  | "cancelled"
-  | "contest_won";
-
-/** Tanlov egasiga: yangi ish keldi (bir foydalanuvchiga, buyurtmasiz xabar) */
-export async function notifyContestEntry(ownerId: string, contestId: string, title: string, editorName: string) {
-  if (!env.telegram.token) return;
-  try {
-    const [u] = await db.select({ id: users.id, tgChatId: users.tgChatId, locale: users.locale }).from(users).where(eq(users.id, ownerId)).limit(1);
-    if (!u?.tgChatId) return;
-    await sendTo(u, T.contest_entry[lang(u.locale)], `«${title}»\n${editorName}`, `/contests/${contestId}`);
-  } catch (e) {
-    console.error("[notify] contest entry failed", e);
-  }
-}
+export type OrderEvent = "message" | "file" | "order_new" | "proposal" | "accepted" | "chosen" | "delivered" | "revision" | "completed" | "declined" | "cancelled";
 
 /**
  * Buyurtma hodisasi haqida ikkinchi tomonga xabar (hodisani qilgan odamning o'ziga yuborilmaydi).

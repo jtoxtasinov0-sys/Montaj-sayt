@@ -23,7 +23,6 @@ export async function SiteFooter() {
           <ul className="space-y-2.5 text-sm">
             <li><Link className={LINK} href={SPACE_CATALOG.edit}>{d.nav.editors}</Link></li>
             <li><Link className={LINK} href={SPACE_JOBS.edit}>{d.nav.jobs}</Link></li>
-            <li><Link className={LINK} href="/contests">{d.nav.contests}</Link></li>
             <li><Link className={LINK} href="/orders/new?service=edit">{d.nav.postJob}</Link></li>
             <li><Link className={LINK} href={SPACE_HOME.edit}>{SPACE_NAME.edit} →</Link></li>
           </ul>

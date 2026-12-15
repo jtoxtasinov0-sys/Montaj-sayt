@@ -17,8 +17,6 @@ export async function SiteHeader() {
   const menu = (s: Space) => [
     { href: SPACE_CATALOG[s], label: s === "video" ? d.nav.videographers : d.nav.editors },
     { href: SPACE_JOBS[s], label: s === "video" ? d.video.jobs.title : d.nav.jobs },
-    // Tanlovlar (bloger videosidan reels) — montaj ishi, faqat Montaj Club'da
-    ...(s === "edit" ? [{ href: "/contests", label: d.nav.contests }] : []),
     { href: SPACE_HOW[s], label: d.nav.how },
     { href: "/dashboard/promote", label: d.nav.top },
   ];

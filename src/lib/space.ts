@@ -1,6 +1,6 @@
 /**
  * Sayt ikki "bo'lim"dan iborat — xuddi ikki alohida sayt kabi, lekin ranglar bir xil:
- *  - edit  — Montaj Club: montajorlar, montaj buyurtmalari, tanlovlar (/, /editors, /jobs, /contests);
+ *  - edit  — Montaj Club: montajorlar, montaj buyurtmalari (/, /editors, /jobs);
  *  - video — Videograf Club: videograflar, syomka buyurtmalari (/videograf, /videographers, /videograf/jobs).
  * Umumiy sahifalar (profil, buyurtma, kabinet, kirish) oxirgi ochilgan bo'limda ko'rinadi (cookie `space`).
  */
@@ -33,6 +33,6 @@ export function isSpace(v: unknown): v is Space {
 /** Sahifa qaysi bo'limga tegishli; umumiy sahifalar — null */
 export function spaceOfPath(path: string): Space | null {
   if (path === "/videograf" || path.startsWith("/videograf/") || path === "/videographers") return "video";
-  if (path === "/" || path === "/editors" || path === "/jobs" || path === "/contests" || path.startsWith("/contests/")) return "edit";
+  if (path === "/" || path === "/editors" || path === "/jobs") return "edit";
   return null;
 }

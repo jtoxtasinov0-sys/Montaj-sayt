@@ -68,8 +68,8 @@
     {
       "idx": 9,
       "version": "7",
-      "when": 1797311419609,
-      "tag": "0009_contests",
+      "when": 1797313393747,
+      "tag": "0009_trim_software",
       "breakpoints": true
     }
   ]
