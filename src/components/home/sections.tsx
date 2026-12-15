@@ -174,7 +174,10 @@ export function TiersSection({
 }
 
 // ---------- Montaj jarayoni (lusion.co "Featured Work" uslubi) ----------
-/** Har bir yo'nalish — o'z ikonkasi bilan (Gemini'da chizilgan, glyphs-v2.svg dagi nomlar yo'nalish kalitlari bilan bir xil) */
+/**
+ * Har bir yo'nalish — o'z 3D ikonkasi bilan (public/images/work/*-3d.webp): oq-qora "loy" uslubida, shaffof fonda —
+ * oq va qora mavzuda ham kartaning o'z rangida turadi. Fayl o'zgarsa — yangi nom bering (brauzer keshi).
+ */
 const WORK_KEYS = ["reels", "youtube", "color", "motion", "podcast", "ads"] as const;
 
 export function ShowcaseSection({ d }: { d: Dict }) {
@@ -196,7 +199,8 @@ export function ShowcaseSection({ d }: { d: Dict }) {
           <Link key={key} href={`/editors?category=${key}`} className={cn("work group block", i % 2 === 1 && "mt-10 md:mt-24")}>
             <div className="work-media aspect-square sm:aspect-[16/10] md:aspect-[16/9]">
               <div className="work-zoom grid place-items-center">
-                <GlyphIcon name={key} className="work-glyph h-[54%] w-[54%] md:h-[46%] md:w-[46%]" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/images/work/${key}-3d.webp`} alt="" width={640} height={640} loading="lazy" decoding="async" className="work-3d" />
               </div>
             </div>
             <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:mt-4">

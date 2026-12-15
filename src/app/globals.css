@@ -704,35 +704,39 @@
 
 /* ============ Referens animatsiyalar (lusion.co, cuberto.com) ============ */
 @layer components {
-  /* ---- Yo'nalishlar (lusion.co "Featured Work"): karta ochilib chiqadi, ikonka skrollda kichrayib joyiga tushadi ---- */
+  /* ---- Yo'nalishlar (lusion.co "Featured Work"): karta ochilib chiqadi, 3D ikonka skrollda kichrayib joyiga tushadi ---- */
   .work-media {
     position: relative;
     overflow: hidden;
     border-radius: 1.25rem;
     background: var(--card-2);
-    color: var(--fg);
     transform-origin: 50% 100%;
-    transition:
-      background-color 0.5s var(--ease-out),
-      color 0.5s var(--ease-out);
+    transition: background-color 0.5s var(--ease-out);
   }
   .work-zoom {
     position: absolute;
     inset: 0;
   }
-  /* Katta ikonka — kichiklaridan ingichkaroq kontur (stroke-width ikonka o'lchami bilan o'sadi) */
-  .work-glyph {
-    stroke-width: 60;
-    transition: transform 1.2s var(--ease-out);
+  .work-3d {
+    width: 84%;
+    height: 84%;
+    object-fit: contain;
+    user-select: none;
+    transition: transform 0.9s var(--ease-out);
   }
-  /* Kursor olib borilganda karta qora bo'ladi, ikonka oq (qorong'i mavzuda — teskarisi) va biroz kattalashadi */
+  @media (min-width: 768px) {
+    .work-3d {
+      width: 78%;
+      height: 78%;
+    }
+  }
+  /* Kursor olib borilganda karta biroz to'qlashadi, 3D ikonka yuqoriga ko'tariladi */
   @media (hover: hover) {
     .work:hover .work-media {
-      background: var(--fg);
-      color: var(--bg);
+      background: color-mix(in oklab, var(--card-2), var(--fg) 7%);
     }
-    .work:hover .work-glyph {
-      transform: scale(1.06);
+    .work:hover .work-3d {
+      transform: translateY(-6px) scale(1.05);
     }
   }
   /* Kursor olib borilganda nom oldida strelka chiqadi */
