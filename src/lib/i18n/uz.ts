@@ -85,12 +85,12 @@ export const uz = {
     videographers: "Videograflar",
   },
   hero: {
-    badge: "O’zbekistondagi montajorlar va videograflar maydoni",
+    badge: "O’zbekistondagi montajorlar maydoni",
     titleA: "Eng zo‘r",
     titleB: "montajchilar",
     titleC: "bitta nuqtada",
     subtitle:
-      "Montajorlar va videograflar — boshlang’ichdan professionalgacha. Portfolio, narx va haqiqiy reyting bitta joyda, materiallar va tayyor ish ham shu yerda almashiladi.",
+      "Reels, YouTube, reklama va podkast montaji — boshlang’ichdan professionalgacha. Portfolio, narx va haqiqiy reyting bitta joyda, materiallar va tayyor ish ham shu yerda almashiladi.",
     ctaFind: "Montajor topish",
     ctaJoin: "Montajor sifatida qo’shilish",
     sideTitle: "Bugun boshlang",
@@ -111,9 +111,9 @@ export const uz = {
   how: {
     title: "Qanday ishlaydi",
     forClients: "Mijozlar uchun",
-    forEditors: "Montajor va videograflar uchun",
+    forEditors: "Montajorlar uchun",
     clientLead: "Video kerakmi? Montajor tanlang, buyurtma bering va natijaga baho bering.",
-    editorLead: "Montaj qilasizmi yoki syomka? Profil oching, ishlaringizni joylang va buyurtmalar oling.",
+    editorLead: "Montaj qilasizmi? Profil oching, ishlaringizni joylang va buyurtmalar oling.",
     client: [
       { t: "Montajor tanlang", d: "Narx, yo’nalish va reyting bo’yicha saralang. Portfolio videolarini shu yerda ko’ring." },
       { t: "Buyurtma bering", d: "To’g’ridan-to’g’ri montajorga yoki ochiq e’lon qiling — takliflar o’zi keladi." },
@@ -249,6 +249,72 @@ export const uz = {
     installedTitle: "Ilova allaqachon o’rnatilgan",
     installedText: `${SITE_NAME} ni Start menyusidan yoki ish stolidagi ikonkadan oching.`,
   },
+  /** Ikki bo'lim — Montaj Club va Videograf Club (lib/space.ts) */
+  space: {
+    tag: { edit: "Montajorlar platformasi", video: "Videograflar platformasi" },
+    oneAccount: "Bitta hisob — ikkala klubda",
+    nav: "Bo’limlar",
+    /** Boshqa bo'limga taklif: kalit — qaysi bo'limga chaqiradi */
+    cross: {
+      edit: {
+        title: "Syomkadan keyin — montaj",
+        text: "Olingan materialni montajorga bering: Reels, YouTube, reklama va podkast. Alohida bo’lim, hisob o’sha.",
+        cta: "{name}’ga o’tish",
+      },
+      video: {
+        title: "Syomka ham kerakmi?",
+        text: "Videograflar alohida bo’limda: portfolio, narx va haqiqiy reyting — xuddi shu yerdagidek. Hisob bitta.",
+        cta: "{name}’ga o’tish",
+      },
+    },
+  },
+  /** Videograf Club matnlari — umumiy matnlar ustiga yoziladi (i18n/space.ts → forSpace) */
+  video: {
+    meta: {
+      title: "Videograflar — syomka uchun mutaxassislar",
+      description:
+        "O’zbekistondagi videograflar bitta joyda: Reels, YouTube, reklama va podkast syomkasi. Portfolio, narx va haqiqiy reyting.",
+      jobsTitle: "Videosyomka buyurtmalari — ochiq e’lonlar",
+      jobsDescription: "Mijozlarning ochiq syomka buyurtmalari narx bo’limlari bo’yicha. Videograf sifatida mos ishni tanlang va taklif yuboring.",
+    },
+    hero: {
+      badge: "O’zbekistondagi videograflar maydoni",
+      titleA: "Eng zo‘r",
+      titleB: "videograflar",
+      titleC: "bitta nuqtada",
+      subtitle:
+        "Reels, YouTube, reklama va podkast syomkasi — boshlang’ichdan professionalgacha. Portfolio, narx va haqiqiy reyting bitta joyda.",
+      ctaFind: "Videograf topish",
+      ctaJoin: "Videograf sifatida qo’shilish",
+    },
+    tiers: {
+      subtitle: "Narxni tanlang — shu narxda ishlaydigan videograflar va shu byudjetli syomka buyurtmalari bitta joyda.",
+      editorsLink: "Videograflar",
+    },
+    topEditors: { empty: "Hali videograflar yo’q. Birinchi bo’ling!" },
+    showcase: {
+      title: "Syomka yo’nalishlari",
+      subtitle: "Har bir yo’nalishda o’z ishini biladigan videograflar.",
+      see: "Videograflarni ko’rish",
+    },
+    how: {
+      forEditors: "Videograflar uchun",
+      clientLead: "Syomka kerakmi? Videograf tanlang, buyurtma bering va natijaga baho bering.",
+      editorLead: "Syomka qilasizmi? Profil oching, ishlaringizni joylang va buyurtmalar oling.",
+      client: [
+        { t: "Videograf tanlang", d: "Narx, yo’nalish va reyting bo’yicha saralang. Portfolio videolarini shu yerda ko’ring." },
+        { t: "Buyurtma bering", d: "To’g’ridan-to’g’ri videografga yoki ochiq e’lon qiling — takliflar o’zi keladi." },
+        { t: "Materialni oling", d: "Xom videolar va tayyor ish sayt ichida almashiladi — Telegram shart emas." },
+        { t: "Baho bering", d: "Sifat va muloqotni baholang — bu boshqa mijozlarga ham yordam beradi." },
+      ],
+      clientCta: "Videograf topish",
+    },
+    jobs: {
+      title: "Syomka buyurtmalari",
+      subtitle: "Narx bo’limini tanlang va o’zingizga mos syomkaga taklif yuboring.",
+    },
+    postJob: "Syomka buyurtma berish",
+  },
   footer: {
     about: "Montajorlar, videograflar va mijozlarni bog’laydigan platforma. Toshkentda ishlab chiqilgan.",
     platform: "Platforma",
@@ -263,6 +329,7 @@ export const uz = {
     titleVideographers: "Videograflar",
     subtitleVideographers: "Reels, YouTube va reklama uchun syomka. Shahringizdagi videografni toping.",
     titleEditors: "Montajorlar",
+    subtitleEditors: "Reels, YouTube, reklama va podkast montaji. Narx bo’limi, yo’nalish va darajani tanlang.",
     role: "Kim kerak",
     searchPlaceholder: "Ism yoki yo’nalish…",
     tier: "Narx bo’limi",

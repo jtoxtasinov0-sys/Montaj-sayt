@@ -103,7 +103,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
         <div className="container-x pt-24 pb-12 sm:pt-28">
           {/* To'g'ridan-to'g'ri havola bilan ochilsa: ishtirokchilar — kabinetdagi buyurtmalarga, boshqalar — ochiq buyurtmalar ro'yxatiga */}
           <BackButton
-            fallback={isClient || isEditor || isAdmin ? "/dashboard/orders" : "/jobs"}
+            fallback={isClient || isEditor || isAdmin ? "/dashboard/orders" : o.service === "shoot" ? "/videograf/jobs" : "/jobs"}
             label={d.common.back}
             className="fade-up mb-6 sm:mb-8"
           />

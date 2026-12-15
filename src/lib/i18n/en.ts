@@ -81,12 +81,12 @@ export const en: Dict = {
     videographers: "Videographers",
   },
   hero: {
-    badge: "Uzbekistan’s marketplace for editors & videographers",
+    badge: "Uzbekistan’s marketplace for video editors",
     titleA: "The best",
     titleB: "video editors",
     titleC: "in one place",
     subtitle:
-      "Video editors and videographers, from beginners to pros. Portfolios, prices and an honest rating in one place — footage and finished work are exchanged right here too.",
+      "Reels, YouTube, ad and podcast editing, from beginners to pros. Portfolios, prices and an honest rating in one place — footage and finished work are exchanged right here too.",
     ctaFind: "Find an editor",
     ctaJoin: "Join as an editor",
     sideTitle: "Start today",
@@ -107,9 +107,9 @@ export const en: Dict = {
   how: {
     title: "How it works",
     forClients: "For clients",
-    forEditors: "For editors & videographers",
+    forEditors: "For video editors",
     clientLead: "Need a video? Pick an editor, place an order and rate the result.",
-    editorLead: "You edit or shoot videos? Create a profile, add your work and get orders.",
+    editorLead: "You edit videos? Create a profile, add your work and get orders.",
     client: [
       { t: "Pick an editor", d: "Filter by price, category and rating. Watch portfolio videos right here." },
       { t: "Place an order", d: "Order directly or post an open job — offers come to you." },
@@ -245,6 +245,69 @@ export const en: Dict = {
     installedTitle: "The app is already installed",
     installedText: `Open ${SITE_NAME} from the Start menu or its desktop icon.`,
   },
+  space: {
+    tag: { edit: "The video editors platform", video: "The videographers platform" },
+    oneAccount: "One account for both clubs",
+    nav: "Sections",
+    cross: {
+      edit: {
+        title: "After the shoot — the edit",
+        text: "Hand your footage to an editor: Reels, YouTube, ads and podcasts. A separate section, the same account.",
+        cta: "Go to {name}",
+      },
+      video: {
+        title: "Need a shoot too?",
+        text: "Videographers have their own section: portfolios, prices and an honest rating, just like here. One account.",
+        cta: "Go to {name}",
+      },
+    },
+  },
+  video: {
+    meta: {
+      title: "Videographers — pros for your shoot",
+      description:
+        "Uzbekistan’s videographers in one place: Reels, YouTube, ad and podcast shoots. Portfolios, prices and an honest rating.",
+      jobsTitle: "Video shoot jobs — open requests",
+      jobsDescription: "Open video shoot jobs grouped by budget. Pick a project that fits you and send a proposal as a videographer.",
+    },
+    hero: {
+      badge: "Uzbekistan’s marketplace for videographers",
+      titleA: "The best",
+      titleB: "videographers",
+      titleC: "in one place",
+      subtitle:
+        "Reels, YouTube, ad and podcast shoots — from beginners to pros. Portfolios, prices and an honest rating in one place.",
+      ctaFind: "Find a videographer",
+      ctaJoin: "Join as a videographer",
+    },
+    tiers: {
+      subtitle: "Pick a price — videographers working at that price and shoot jobs with that budget in one place.",
+      editorsLink: "Videographers",
+    },
+    topEditors: { empty: "No videographers yet. Be the first!" },
+    showcase: {
+      title: "What we shoot",
+      subtitle: "Videographers who know their craft, in every category.",
+      see: "See videographers",
+    },
+    how: {
+      forEditors: "For videographers",
+      clientLead: "Need a shoot? Pick a videographer, place an order and rate the result.",
+      editorLead: "You shoot videos? Create a profile, add your work and get orders.",
+      client: [
+        { t: "Pick a videographer", d: "Filter by price, category and rating. Watch portfolio videos right here." },
+        { t: "Place an order", d: "Order directly or post an open job — offers come to you." },
+        { t: "Get the footage", d: "Raw footage and finished work are exchanged right on the site — no Telegram needed." },
+        { t: "Rate", d: "Rate quality and communication — it helps other clients too." },
+      ],
+      clientCta: "Find a videographer",
+    },
+    jobs: {
+      title: "Shoot jobs",
+      subtitle: "Choose a price section and send a proposal to a shoot that fits you.",
+    },
+    postJob: "Book a shoot",
+  },
   footer: {
     about: "A platform that connects video editors and videographers with clients. Built in Tashkent.",
     platform: "Platform",
@@ -259,6 +322,7 @@ export const en: Dict = {
     titleVideographers: "Videographers",
     subtitleVideographers: "Filming for Reels, YouTube and ads. Find a videographer in your city.",
     titleEditors: "Video editors",
+    subtitleEditors: "Reels, YouTube, ad and podcast editing. Choose a price section, category and level.",
     role: "Who you need",
     searchPlaceholder: "Name or specialty…",
     tier: "Price section",

@@ -3,9 +3,10 @@ import Link from "next/link";
 import { EditorCard } from "@/components/editor-card";
 import { FilterPanel, FilterPills, FilterRow } from "@/components/filter-panel";
 import { Empty, PageHero, Pagination } from "@/components/page-bits";
-import { CATEGORY_KEYS, LEVELS, ROLES } from "@/lib/constants";
+import { CATEGORY_KEYS, LEVELS } from "@/lib/constants";
 import { getTiers, listEditors, tierLabel } from "@/lib/data";
-import { fmt, getDict, getLocale } from "@/lib/i18n";
+import { fmt, getDict } from "@/lib/i18n";
+import { SPACE_CATALOG, SPACE_ROLE, type Space } from "@/lib/space";
 import { clampInt } from "@/lib/utils";
 
 type SP = { q?: string; tier?: string; category?: string; level?: string; role?: string; sort?: string; page?: string };
@@ -13,16 +14,16 @@ type SP = { q?: string; tier?: string; category?: string; level?: string; role?:
 export type CatalogSP = SP;
 
 /**
- * Mutaxassislar katalogi: /editors (hammasi yoki ?role=editor) va /videographers (faqat videograflar).
- * Videograflar alohida manzilda — menyuda o'z bandi yonadi va Google "videograf" so'rovlari uchun alohida sahifa ko'radi.
+ * Mutaxassislar katalogi — har bir bo'limda o'ziniki: /editors (Montaj Club — montajorlar) va
+ * /videographers (Videograf Club — videograflar). Ikkala ishni qiladiganlar ikkala katalogda ham bor.
  */
-export async function Catalog({ sp }: { sp: SP }) {
+export async function Catalog({ sp, space }: { sp: SP; space: Space }) {
   const filters = {
     q: (sp.q ?? "").trim().slice(0, 60) || undefined,
     tier: sp.tier ? clampInt(sp.tier, 1, 1_000_000, 0) || undefined : undefined,
     category: (CATEGORY_KEYS as readonly string[]).includes(sp.category ?? "") ? sp.category : undefined,
     level: (LEVELS as readonly string[]).includes(sp.level ?? "") ? sp.level : undefined,
-    role: (ROLES as readonly string[]).includes(sp.role ?? "") ? sp.role : undefined,
+    role: SPACE_ROLE[space] as string,
     sort: ["top", "rating", "new", "price_asc", "price_desc"].includes(sp.sort ?? "") ? sp.sort : undefined,
     page: clampInt(sp.page, 1, 500, 1),
   };
@@ -32,11 +33,10 @@ export async function Catalog({ sp }: { sp: SP }) {
     const p = new URLSearchParams();
     const merged = { ...filters, ...over } as Record<string, unknown>;
     for (const [k, v] of Object.entries(merged)) if (v !== undefined && v !== "" && !(k === "page" && v === 1)) p.set(k, String(v));
-    // Videograflar — o'z manzilida (/videographers), qolganlari — /editors
-    const base = p.get("role") === "videographer" ? "/videographers" : "/editors";
-    if (base === "/videographers") p.delete("role");
+    // Mutaxassis turi manzilning o'zida (bo'lim) — parametrda takrorlanmaydi
+    p.delete("role");
     const s = p.toString();
-    return `${base}${s ? `?${s}` : ""}`;
+    return `${SPACE_CATALOG[space]}${s ? `?${s}` : ""}`;
   };
 
   const filtered = Boolean(filters.q || filters.category || filters.level || filters.tier);
@@ -44,23 +44,13 @@ export async function Catalog({ sp }: { sp: SP }) {
   return (
     <>
       <PageHero
-        title={filters.role === "videographer" ? d.editors.titleVideographers : filters.role === "editor" ? d.editors.titleEditors : d.editors.title}
-        subtitle={filters.role === "videographer" ? d.editors.subtitleVideographers : d.editors.subtitle}
+        title={space === "video" ? d.editors.titleVideographers : d.editors.titleEditors}
+        subtitle={space === "video" ? d.editors.subtitleVideographers : d.editors.subtitleEditors}
       />
 
       <div className="container-x mt-8">
-        {/* Filtrlar — sahifadan ajralgan alohida panel: kim kerak, narx bo'limi, qidiruv */}
+        {/* Filtrlar — sahifadan ajralgan alohida panel: narx bo'limi, qidiruv */}
         <FilterPanel className="fade-up [animation-delay:.16s]">
-          <FilterRow label={d.editors.role}>
-            <FilterPills
-              label={d.editors.role}
-              cols={3}
-              options={[
-                { key: "all", href: qs({ role: undefined, page: 1 }), label: d.common.all, on: !filters.role },
-                ...ROLES.map((r) => ({ key: r, href: qs({ role: r, page: 1 }), label: d.rolesPlural[r], on: filters.role === r })),
-              ]}
-            />
-          </FilterRow>
           <FilterRow label={d.editors.tier}>
             <FilterPills
               label={d.editors.tier}
@@ -72,9 +62,8 @@ export async function Catalog({ sp }: { sp: SP }) {
             />
           </FilterRow>
 
-          <form method="get" action="/editors" className="filter-form">
+          <form method="get" action={SPACE_CATALOG[space]} className="filter-form">
             {filters.tier && <input type="hidden" name="tier" value={filters.tier} />}
-            {filters.role && <input type="hidden" name="role" value={filters.role} />}
             <div className="relative">
               <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
               <input

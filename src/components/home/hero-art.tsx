@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { GlyphIcon } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
-/** Gemini'da chizilgan hero illyustratsiyalari (glyphs-v2.svg dagi nomlar) */
-const ART = ["h-reel", "h-camera", "h-clapper", "h-desk"] as const;
+/** Gemini'da chizilgan hero illyustratsiyalari (glyphs-v2.svg dagi nomlar) — Montaj Club uchun hammasi */
+const ART_ALL = ["h-reel", "h-camera", "h-clapper", "h-desk"];
 /** Chizilib bo'lgach shuncha turadi, keyin so'nib, keyingisi chiziladi */
 const HOLD_MS = 6500;
 const OUT_MS = 600;
@@ -15,7 +15,8 @@ const OUT_MS = 600;
  * almashadi — eskisi sokin so'nadi, yangisi oddiy chiziq animatsiyasi bilan o'zini chizadi va biroz qalin chiziq
  * bilan turadi. Kursor ustida turganda almashmaydi. Harakat kamaytirilgan rejimda faqat tasodifiy bittasi.
  */
-export function HeroArt({ className }: { className?: string }) {
+export function HeroArt({ className, art = ART_ALL }: { className?: string; art?: string[] }) {
+  const ART = art;
   const [i, setI] = useState(0);
   const [out, setOut] = useState(false);
   const hovered = useRef(false);

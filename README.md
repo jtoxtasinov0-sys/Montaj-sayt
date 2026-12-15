@@ -3,11 +3,25 @@
 Montajorlar va videograflar — boshlang‘ichdan professionalgacha: portfolio, narx, halol reyting, buyurtmalar va **loyiha xonasi** (chat + fayl almashish) bitta joyda.
 Asosiy til — **o‘zbekcha**, qo‘shimcha — **ruscha** va **inglizcha**. Dizayn — minimal oq-qora: asosiy mavzu **oq**, bitta tugma bilan **qora**ga almashadi.
 
+### Ikki bo‘lim — ikki “sayt”, ranglar bitta
+| | **Montaj Club** | **Videograf Club** |
+|---|---|---|
+| Bosh sahifa | `/` | `/videograf` |
+| Katalog | `/editors` — montajorlar | `/videographers` — videograflar |
+| Buyurtmalar | `/jobs` — montaj (+ “syomka + montaj”) | `/videograf/jobs` — syomka (+ “syomka + montaj”) |
+| Buyurtma berish | `/orders/new?service=edit` | `/orders/new?service=shoot` |
+
+- Eng tepada brauzer yorliqlari kabi qator: **Montaj Club | Videograf Club**. Boshqa bo‘limga o‘tadigan har qanday havola bosilganda ekranni qora parda yopadi (unda yangi bo‘lim nomi) va yangi sahifa ochilgach parda ko‘tariladi — go‘yo boshqa saytga o‘tgandek (`src/components/space-client.tsx`).
+- Har bir bo‘limning o‘z logotipi (▶ play / ● REC), menyusi, bosh sahifa matnlari, TOP ro‘yxati, statistikasi, narx bo‘limlari va baholari bor. Hisob bitta — ikkala ishni qiladigan mutaxassis ikkala katalogda ham ko‘rinadi.
+- Umumiy sahifalar (profil, buyurtma, kabinet, kirish) oxirgi ochilgan bo‘limda ko‘rinadi (cookie `space`).
+- Bo‘limlar va manzillar — `src/lib/space.ts`; Videograf Club matnlari — lug‘atdagi `video` (`src/lib/i18n/space.ts` → `forSpace`); nomi — `NEXT_PUBLIC_VIDEO_SITE_NAME` (standart: “Videograf Club”).
+- Eski havolalar yo‘naltiriladi: `/editors?role=videographer` → `/videographers`, `/jobs?service=shoot` → `/videograf/jobs`.
+
 ## Imkoniyatlar
 
 **Montajorlar va videograflar uchun**
 - Gmail (Google) orqali kirish — parol yo‘q
-- Profil turi: **Montajor**, **Videograf** yoki ikkalasi. Videograflar alohida sahifada: `/videographers` (menyuda “Videograflar”)
+- Profil turi: **Montajor**, **Videograf** yoki ikkalasi. Montajorlar — Montaj Club’da (`/editors`), videograflar — Videograf Club’da (`/videographers`)
 - Profil: ism, daraja (boshlang‘ich / o‘rta / professional), tajriba, shahar, boshlang‘ich narx, dasturlar, yo‘nalishlar
 - Telegram, Telegram kanal, Instagram, YouTube havolalari
 - **Portfolio videolari:** eng zo‘r **5 ta ish** saytning o‘ziga yuklanadi (har biri **60 soniyagacha**, **200 MB gacha**) va profilda shu yerning o‘zida o‘ynaydi (pastda “Portfolio videolari”)
@@ -21,7 +35,7 @@ Asosiy til — **o‘zbekcha**, qo‘shimcha — **ruscha** va **inglizcha**. Di
 
 **Mijozlar uchun**
 - Montajor katalogi: narx bo‘limi, yo‘nalish, daraja, qidiruv, saralash
-- Katalogda “Kim kerak”: hammasi / montajorlar / videograflar
+- Har bir bo‘limning o‘z katalogi: Montaj Club — montajorlar, Videograf Club — videograflar
 - To‘g‘ridan-to‘g‘ri buyurtma yoki ochiq e’lon (takliflar keladi, eng yaxshisini tanlaysiz). Buyurtmada “Kim kerak”: **Montaj**, **Syomka**, **Syomka + montaj**
 - **Loyiha xonasi** — buyurtma ichida chat va fayl almashish (Telegramsiz yoki bot orqali), pastda batafsil
 - Natijani qabul qilish yoki qayta ishlashga yuborish; “Yana buyurtma berish” — o‘sha mutaxassisga bir bosishda

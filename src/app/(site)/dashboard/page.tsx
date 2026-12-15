@@ -84,7 +84,11 @@ export default async function DashboardHome() {
               {editorOrders.length === 0 ? (
                 <Empty>
                   {d.dashboard.noOrders}{" "}
-                  <Link href="/jobs" className="mt-2 text-primary-2 underline">
+                  {/* Faqat videograf — syomka buyurtmalariga (Videograf Club) */}
+                  <Link
+                    href={editor.roles.includes("editor") || !editor.roles.includes("videographer") ? "/jobs" : "/videograf/jobs"}
+                    className="mt-2 text-primary-2 underline"
+                  >
                     {d.nav.jobs}
                   </Link>
                 </Empty>

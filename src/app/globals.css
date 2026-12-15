@@ -46,6 +46,8 @@
   --stack-off-fg: #2a2a2a;
   --shadow: none;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Eng tepadagi bo'lim yorliqlari qatori (Montaj Club | Videograf Club) */
+  --bar-h: 1.875rem;
   color-scheme: light;
 }
 
@@ -1112,6 +1114,222 @@ html[data-io] [data-reveal="line"]:not([data-in]) {
     background-color: var(--danger);
     border-color: var(--danger);
     color: #fff;
+  }
+}
+
+/* ============ Ikki bo'lim: yorliqlar qatori, parda, videograf "kamera" qatori ============ */
+@layer components {
+  /* Brauzer yorliqlari kabi: kulrang qator, ochiq bo'lim yorlig'i sahifa rangida va pastga qo'shilib ketadi */
+  .space-bar {
+    display: grid;
+    grid-template-rows: 1fr;
+    background: color-mix(in oklab, var(--fg) 7%, var(--bg));
+    transition: grid-template-rows 0.5s var(--ease-out);
+  }
+  .space-bar.is-collapsed {
+    grid-template-rows: 0fr;
+  }
+  .space-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: calc(var(--bar-h) - 0.3rem);
+    padding: 0 0.8rem;
+    border-radius: 0.6rem 0.6rem 0 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: var(--muted);
+    transition:
+      color 0.2s,
+      background-color 0.3s;
+  }
+  .space-tab svg {
+    opacity: 0.55;
+    transition: opacity 0.2s;
+  }
+  .space-tab:hover {
+    color: var(--fg);
+  }
+  .space-tab:hover svg,
+  .space-tab[aria-current] svg {
+    opacity: 1;
+  }
+  .space-tab[aria-current] {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  /* Yorliq pastki burchaklaridagi botiq egilishlar (Chrome yorlig'i kabi) */
+  .space-tab[aria-current]::before,
+  .space-tab[aria-current]::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    pointer-events: none;
+  }
+  .space-tab[aria-current]::before {
+    left: -0.6rem;
+    background: radial-gradient(circle at 0 0, transparent 0.6rem, var(--bg) calc(0.6rem + 0.5px));
+  }
+  .space-tab[aria-current]::after {
+    right: -0.6rem;
+    background: radial-gradient(circle at 100% 0, transparent 0.6rem, var(--bg) calc(0.6rem + 0.5px));
+  }
+
+  /* Bo'lim almashish pardasi: pastdan yopiladi, yangi sahifa ochilgach yuqoriga ochiladi */
+  .space-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--fg);
+    color: var(--bg);
+    animation: curtain-in 0.56s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+  .space-curtain[data-phase="out"] {
+    animation: curtain-out 0.7s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+  .space-curtain-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+    text-align: center;
+    animation: curtain-body 0.7s var(--ease-out) 0.18s both;
+  }
+  .space-curtain[data-phase="out"] .space-curtain-body {
+    animation: curtain-body-out 0.4s ease both;
+  }
+  /* Videograf belgisi: "REC" nuqtasi pardada sokin miltillaydi */
+  .space-curtain [data-rec] {
+    animation: rec-blink 1.1s steps(1, end) infinite;
+  }
+
+  /* Videograf Club hero: kamera displeyi qatori (montaj taymlayni o'rnida) — REC, taymkod, kadr burchaklari */
+  .vf {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: 4.6rem;
+    padding: 0 1.25rem;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.78rem;
+    color: var(--muted);
+    user-select: none;
+    animation: rv-fade 1s ease 0.5s both;
+  }
+  .vf::before,
+  .vf::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1.1rem;
+    border: 1px solid var(--muted);
+  }
+  .vf::before {
+    left: 0;
+    border-right: 0;
+    border-radius: 0.5rem 0 0 0.5rem;
+  }
+  .vf::after {
+    right: 0;
+    border-left: 0;
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+  .vf-rec {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--fg);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .vf-rec::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--fg);
+    animation: rec-blink 1.1s steps(1, end) infinite;
+  }
+  /* Taymkod: sekund va kadrlar CSS sanagich bilan yuradi (@property qo'llanmasa — 00 bo'lib turadi) */
+  .vf-tc {
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+    animation:
+      vf-sec 60s steps(60, end) infinite,
+      vf-frame 1s steps(25, end) infinite;
+    counter-reset: s var(--vf-s) f var(--vf-f);
+  }
+  .vf-tc::after {
+    content: "00:00:" counter(s, decimal-leading-zero) ":" counter(f, decimal-leading-zero);
+  }
+  .vf-meter {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--muted) 50%, transparent 0) 0 0 / 8px 1px repeat-x;
+    opacity: 0.7;
+  }
+}
+
+@property --vf-s {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --vf-f {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes vf-sec {
+  to {
+    --vf-s: 60;
+  }
+}
+@keyframes vf-frame {
+  to {
+    --vf-f: 25;
+  }
+}
+@keyframes rec-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes curtain-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes curtain-out {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes curtain-body {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes curtain-body-out {
+  to {
+    opacity: 0;
+    transform: translateY(-1rem);
   }
 }
 
