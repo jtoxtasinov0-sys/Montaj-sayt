@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CountUp } from "@/components/client-effects";
 import { EditorCard } from "@/components/editor-card";
 import { StackCards, type StackCardItem } from "@/components/home/stack-cards";
+import { ContestSteps } from "@/components/contest-card";
 import { LogoMark } from "@/components/logo";
 import { GlyphIcon, SplitText } from "@/components/motion";
 import type { PriceTier, PromotionPlan } from "@/db/schema";
@@ -446,6 +447,33 @@ export function CrossSpaceSection({ d, to }: { d: Dict; to: Space }) {
           <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
         </span>
       </Link>
+    </section>
+  );
+}
+
+// ---------- Tanlovlar (bloger videosidan reels) — Montaj Club bosh sahifasida ----------
+export function ContestsPromo({ d }: { d: Dict }) {
+  return (
+    <section className="container-x pt-28">
+      <Rule className="mb-12" />
+      <SectionHead
+        eyebrow={d.contests.title}
+        title={d.contests.homeTitle}
+        subtitle={d.contests.homeText}
+        action={
+          <div className="flex flex-wrap gap-2">
+            <Link href="/contests" className="btn btn-ghost bg-bg">
+              {d.contests.homeCta} <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href="/contests/new" className="btn btn-primary">
+              {d.contests.post}
+            </Link>
+          </div>
+        }
+      />
+      <div data-reveal>
+        <ContestSteps d={d} />
+      </div>
     </section>
   );
 }

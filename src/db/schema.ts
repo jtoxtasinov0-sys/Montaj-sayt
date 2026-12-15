@@ -29,6 +29,8 @@ export const orderStatus = pgEnum("order_status", [
 ]);
 export const proposalStatus = pgEnum("proposal_status", ["PENDING", "ACCEPTED", "REJECTED", "WITHDRAWN"]);
 export const paymentStatus = pgEnum("payment_status", ["PENDING", "APPROVED", "REJECTED"]);
+/** Tanlov: OPEN — ishlar qabul qilinadi / g'oliblar tanlanmoqda, DONE — yakunlangan, CANCELLED — bekor qilingan */
+export const contestStatus = pgEnum("contest_status", ["OPEN", "DONE", "CANCELLED"]);
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
 
@@ -223,6 +225,59 @@ export const orders = pgTable(
     index("orders_client_idx").on(t.clientId, t.createdAt.desc()),
     index("orders_editor_idx").on(t.editorId, t.createdAt.desc()),
   ],
+);
+
+/**
+ * Tanlov (bloger e'loni): bloger uzun videosini beradi va "shundan reels qiling — eng yoqqanlariga pul beramiz" deydi.
+ * Montajorlar reels qilib havolasini yuboradi, bloger g'oliblarni tanlaydi — har bir g'olib uchun buyurtma ochiladi
+ * (ish "topshirilgan" holatda): loyiha xonasi, qabul qilish va baho — odatdagi buyurtmadagidek.
+ */
+export const contests = pgTable(
+  "contests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    clientId: uuid("client_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    // Talablar: nechta soniya, subtitr, uslub va h.k.
+    description: text("description").notNull(),
+    // Asl (uzun) video havolasi: YouTube, Google Drive, Telegram...
+    sourceUrl: text("source_url").notNull(),
+    category: text("category").notNull().default("reels"),
+    // Nechta ish tanlanadi va har biriga qancha to'lanadi (USD — saytdagi boshqa narxlar kabi)
+    winners: integer("winners").notNull().default(1),
+    prizeUsd: integer("prize_usd").notNull(),
+    deadline: ts("deadline").notNull(),
+    status: contestStatus("status").notNull().default("OPEN"),
+    entryCount: integer("entry_count").notNull().default(0),
+    winnerCount: integer("winner_count").notNull().default(0),
+    finishedAt: ts("finished_at"),
+    createdAt: ts("created_at").notNull().defaultNow(),
+    updatedAt: ts("updated_at").notNull().defaultNow(),
+  },
+  (t) => [index("contests_board_idx").on(t.status, t.deadline), index("contests_client_idx").on(t.clientId, t.createdAt.desc())],
+);
+
+/** Tanlovga yuborilgan ish (reels havolasi). Havolani faqat bloger, admin va yuborgan montajorning o'zi ko'radi */
+export const contestEntries = pgTable(
+  "contest_entries",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    contestId: uuid("contest_id")
+      .notNull()
+      .references(() => contests.id, { onDelete: "cascade" }),
+    editorId: uuid("editor_id")
+      .notNull()
+      .references(() => editorProfiles.id, { onDelete: "cascade" }),
+    url: text("url").notNull(),
+    note: text("note"),
+    isWinner: boolean("is_winner").notNull().default(false),
+    // G'olib tanlanganda ochilgan buyurtma
+    orderId: uuid("order_id").references(() => orders.id, { onDelete: "set null" }),
+    createdAt: ts("created_at").notNull().defaultNow(),
+  },
+  (t) => [index("contest_entries_contest_idx").on(t.contestId, t.createdAt), index("contest_entries_editor_idx").on(t.editorId, t.createdAt.desc())],
 );
 
 export const proposals = pgTable(
@@ -497,3 +552,5 @@ export type PortfolioItem = typeof portfolioItems.$inferSelect;
 export type Service = typeof services.$inferSelect;
 export type OrderFile = typeof orderFiles.$inferSelect;
 export type OrderMessage = typeof orderMessages.$inferSelect;
+export type Contest = typeof contests.$inferSelect;
+export type ContestEntry = typeof contestEntries.$inferSelect;

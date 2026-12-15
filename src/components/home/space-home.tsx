@@ -3,6 +3,7 @@ import { AvailableToast } from "@/components/home/available-toast";
 import { Hero } from "@/components/home/hero";
 import { ScrollRibbon } from "@/components/home/scroll-ribbon";
 import {
+  ContestsPromo,
   CrossSpaceSection,
   FaqSection,
   HowItWorks,
@@ -46,6 +47,8 @@ export async function SpaceHome({ space, head }: { space: Space; head?: React.Re
       <TopEditorsSection d={d} editors={top} space={space} />
       <TiersSection d={d} tiers={tiers} counts={counts} space={space} />
       <ShowcaseSection d={d} space={space} />
+      {/* Blogerlar uchun tanlovlar — montaj ishi, faqat Montaj Club'da */}
+      {space === "edit" && <ContestsPromo d={d} />}
       {/* Ko'p beriladigan savollar — taxlanadigan kartalar */}
       <FaqSection d={d} />
       {/* "Qanday ishlaydi" — sherik taklifi bilan pastroqqa tushirildi */}
