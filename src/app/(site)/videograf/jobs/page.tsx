@@ -7,7 +7,7 @@ import { JobsBoard, type JobsSP } from "../../jobs/jobs-board";
 export async function generateMetadata(): Promise<Metadata> {
   const [d, locale] = await Promise.all([getDict(), getLocale()]);
   const m = d.video.meta;
-  return pageMeta({ title: `${m.jobsTitle} — ${VIDEO_SITE_NAME}`, description: m.jobsDescription, path: "/videograf/jobs", locale, absoluteTitle: true });
+  return pageMeta({ title: `${m.jobsTitle} - ${VIDEO_SITE_NAME}`, description: m.jobsDescription, path: "/videograf/jobs", locale, absoluteTitle: true });
 }
 
 /** Videograf Club: syomka buyurtmalari */

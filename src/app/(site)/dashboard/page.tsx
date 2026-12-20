@@ -18,11 +18,11 @@ export default async function DashboardHome() {
       {editor ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {[
-            { icon: Star, v: editor.ratingCount ? editor.ratingAvg.toFixed(1) : "—", l: fmt(d.editors.reviews, { n: editor.ratingCount }) },
+            { icon: Star, v: editor.ratingCount ? editor.ratingAvg.toFixed(1) : "-", l: fmt(d.editors.reviews, { n: editor.ratingCount }) },
             { icon: Trophy, v: editor.completedOrders, l: d.stats.completed },
             {
               icon: Clock,
-              v: editor.completedOrders ? `${Math.round((editor.onTimeOrders / editor.completedOrders) * 100)}%` : "—",
+              v: editor.completedOrders ? `${Math.round((editor.onTimeOrders / editor.completedOrders) * 100)}%` : "-",
               l: d.rating.onTime,
             },
             { icon: Gauge, v: editor.score.toFixed(1), l: d.dashboard.score },

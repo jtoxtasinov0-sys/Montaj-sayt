@@ -86,7 +86,7 @@ function CardNumberInput({ name, defaultValue, autoFocus }: { name: string; defa
         autoComplete="off"
         // Chala raqam bilan forma yuborilmaydi (bo'sh qoldirish mumkin — bo'sh karta saqlanmaydi)
         pattern="\d{4} \d{4} \d{4} \d{4}"
-        title={`Karta raqami — ${CARD_DIGITS} ta raqam`}
+        title={`Karta raqami - ${CARD_DIGITS} ta raqam`}
         aria-invalid={partial || undefined}
         autoFocus={autoFocus}
         className="input !h-10 pr-16 font-mono tracking-wider"

@@ -166,7 +166,7 @@ export async function matchIncoming(found: number[], source: "webhook" | "telegr
   // Webhook orqali kelganda adminga xabar; Telegram'da forward qilinganda bot o'zi javob beradi
   if (matched.length && source === "webhook") {
     sendAdminMessage(
-      matched.map((m) => `✅ <b>Avto-tasdiqlandi</b>: ${escapeHtml(m.editor)} — ${formatUzs(m.amount)} so'm. TOP yoqildi.`).join("\n"),
+      matched.map((m) => `✅ <b>Avto-tasdiqlandi</b>: ${escapeHtml(m.editor)} - ${formatUzs(m.amount)} so'm. TOP yoqildi.`).join("\n"),
     ).catch(() => {});
   }
   return matched;

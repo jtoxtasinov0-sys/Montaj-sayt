@@ -31,9 +31,9 @@ export default async function AdminEditors({ searchParams }: { searchParams: Pro
         title="Montajorlar"
         text={
           <>
-            Profil ochgan montajorlar. <b className="font-medium text-fg">TOP berish</b> — to&apos;lovsiz, qo&apos;lda (aksiya, sovg&apos;a yoki
-            kompensatsiya uchun): necha kunligini yozing. <b className="font-medium text-fg">Tasdiqlash</b> — ism yonida ✓ belgisi chiqadi.{" "}
-            <b className="font-medium text-fg">Yashirish</b> — profil saytda ko&apos;rinmaydi.
+            Profil ochgan montajorlar. <b className="font-medium text-fg">TOP berish</b> - to&apos;lovsiz, qo&apos;lda (aksiya, sovg&apos;a yoki
+            kompensatsiya uchun): necha kunligini yozing. <b className="font-medium text-fg">Tasdiqlash</b> - ism yonida ✓ belgisi chiqadi.{" "}
+            <b className="font-medium text-fg">Yashirish</b> - profil saytda ko&apos;rinmaydi.
           </>
         }
       />
@@ -57,7 +57,7 @@ export default async function AdminEditors({ searchParams }: { searchParams: Pro
                 </div>
               </td>
               <td className="px-4 py-4">
-                {e.ratingCount ? `${e.ratingAvg.toFixed(1)} ★` : "—"}
+                {e.ratingCount ? `${e.ratingAvg.toFixed(1)} ★` : "-"}
                 <p className="text-xs text-muted">{e.ratingCount} ta baho</p>
               </td>
               <td className="px-4 py-4">

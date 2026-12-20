@@ -54,7 +54,7 @@ export default async function AdminHome() {
 
   return (
     <div className="space-y-8">
-      <AdminHead title="Umumiy holat" text="Saytdagi asosiy raqamlar. Kartaga bossangiz — o'sha bo'lim ochiladi." />
+      <AdminHead title="Umumiy holat" text="Saytdagi asosiy raqamlar. Kartaga bossangiz - o'sha bo'lim ochiladi." />
 
       <div className="space-y-3 empty:hidden">
         {p.pending > 0 && (
@@ -68,7 +68,7 @@ export default async function AdminHome() {
             </span>
             <p className="flex-1 text-sm">
               <b className="font-medium">{p.pending} ta to&apos;lov tasdiq kutmoqda.</b>{" "}
-              <span className="text-muted">Bank xabari kelsa o&apos;zi tasdiqlanadi, chek yuborilgan bo&apos;lsa — siz tekshirasiz.</span>
+              <span className="text-muted">Bank xabari kelsa o&apos;zi tasdiqlanadi, chek yuborilgan bo&apos;lsa - siz tekshirasiz.</span>
             </p>
             <span className="btn btn-primary btn-sm">Tekshirish →</span>
           </Link>
@@ -77,7 +77,7 @@ export default async function AdminHome() {
         {!telegramEnabled() && (
           <div className="card card-solid p-5 text-sm">
             <b className="font-medium">Telegram bot ulanmagan</b>
-            <span className="text-muted"> — yangi to&apos;lovlar haqida xabar kelmaydi. </span>
+            <span className="text-muted"> - yangi to&apos;lovlar haqida xabar kelmaydi. </span>
             <Link href="/admin/settings" className="underline underline-offset-4">
               Sozlamalar
             </Link>

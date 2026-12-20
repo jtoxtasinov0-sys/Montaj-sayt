@@ -24,7 +24,7 @@ export function pageMeta(o: {
   type?: "website" | "profile";
   image?: false;
 }): Metadata {
-  const fullTitle = o.absoluteTitle ? o.title : `${o.title} — ${SITE_NAME}`;
+  const fullTitle = o.absoluteTitle ? o.title : `${o.title} - ${SITE_NAME}`;
   const images = o.image === false ? undefined : [{ ...OG_IMAGE, alt: fullTitle }];
   return {
     title: o.absoluteTitle ? { absolute: o.title } : o.title,

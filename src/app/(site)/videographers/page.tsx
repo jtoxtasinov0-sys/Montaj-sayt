@@ -7,7 +7,7 @@ import { Catalog, type CatalogSP } from "../editors/catalog";
 export async function generateMetadata(): Promise<Metadata> {
   const [d, locale] = await Promise.all([getDict(), getLocale()]);
   return pageMeta({
-    title: `${d.editors.titleVideographers} — ${VIDEO_SITE_NAME}`,
+    title: `${d.editors.titleVideographers} - ${VIDEO_SITE_NAME}`,
     description: d.editors.subtitleVideographers,
     path: "/videographers",
     locale,

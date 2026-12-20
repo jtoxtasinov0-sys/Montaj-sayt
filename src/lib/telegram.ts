@@ -59,7 +59,7 @@ async function loadPayment(paymentId: string) {
 function caption(row: NonNullable<Awaited<ReturnType<typeof loadPayment>>>) {
   const { p } = row;
   const lines = [
-    `<b>💳 Chek yuborildi — ${escapeHtml(p.planName)}</b>`,
+    `<b>💳 Chek yuborildi - ${escapeHtml(p.planName)}</b>`,
     `Avtomatik tasdiqlanmadi: bankda summani tekshiring.`,
     ``,
     `👤 <b>${escapeHtml(row.editorName)}</b> (${escapeHtml(row.email)})`,
@@ -69,11 +69,11 @@ function caption(row: NonNullable<Awaited<ReturnType<typeof loadPayment>>>) {
     `🏦 Karta: ${escapeHtml(p.method)}`,
     p.payerNote ? `📝 ${escapeHtml(p.payerNote)}` : null,
     p.status === "PENDING" && row.sameAmount > 0
-      ? `⚠️ Shu summa bilan yana ${row.sameAmount} ta to'lov kutilmoqda — chekdagi vaqt va kartani solishtiring`
+      ? `⚠️ Shu summa bilan yana ${row.sameAmount} ta to'lov kutilmoqda - chekdagi vaqt va kartani solishtiring`
       : null,
     `🆔 <code>${p.id}</code>`,
     ``,
-    `Holat: <b>${STATUS_LABEL[p.status]}</b>${p.reviewedBy ? ` — ${escapeHtml(p.reviewedBy)}` : ""}`,
+    `Holat: <b>${STATUS_LABEL[p.status]}</b>${p.reviewedBy ? ` - ${escapeHtml(p.reviewedBy)}` : ""}`,
     p.adminNote ? `Sabab: ${escapeHtml(p.adminNote)}` : null,
   ];
   return lines.filter((l) => l !== null).join("\n");

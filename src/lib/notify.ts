@@ -63,7 +63,7 @@ type Lang = "uz" | "ru" | "en";
 const T: Record<string, Record<Lang, string>> = {
   linked: {
     uz: "✅ Ulandi! Endi yangi buyurtma, xabar va fayllar haqida shu yerga xabar keladi. Javobni saytda yozasiz.",
-    ru: "✅ Подключено! Теперь сюда будут приходить уведомления о заказах, сообщениях и файлах. Отвечать — на сайте.",
+    ru: "✅ Подключено! Теперь сюда будут приходить уведомления о заказах, сообщениях и файлах. Отвечать - на сайте.",
     en: "✅ Connected! You’ll get notifications about orders, messages and files here. Reply on the site.",
   },
   open: { uz: "Saytda ochish", ru: "Открыть на сайте", en: "Open on the site" },
@@ -71,18 +71,18 @@ const T: Record<string, Record<Lang, string>> = {
   file: { uz: "📎 Yangi fayl", ru: "📎 Новый файл", en: "📎 New file" },
   order_new: { uz: "🆕 Sizga yangi buyurtma", ru: "🆕 Вам новый заказ", en: "🆕 You have a new order" },
   proposal: { uz: "📨 Buyurtmangizga yangi taklif", ru: "📨 Новое предложение на ваш заказ", en: "📨 New proposal for your order" },
-  accepted: { uz: "✅ Buyurtma qabul qilindi — ish boshlandi", ru: "✅ Заказ принят — работа началась", en: "✅ Order accepted — work has started" },
-  chosen: { uz: "🎉 Taklifingiz tanlandi — ish boshlandi", ru: "🎉 Ваше предложение выбрали — работа началась", en: "🎉 Your proposal was chosen — work has started" },
-  delivered: { uz: "📦 Ish topshirildi — tekshiring", ru: "📦 Работа сдана — проверьте", en: "📦 Work delivered — please review" },
+  accepted: { uz: "✅ Buyurtma qabul qilindi - ish boshlandi", ru: "✅ Заказ принят - работа началась", en: "✅ Order accepted - work has started" },
+  chosen: { uz: "🎉 Taklifingiz tanlandi - ish boshlandi", ru: "🎉 Ваше предложение выбрали - работа началась", en: "🎉 Your proposal was chosen - work has started" },
+  delivered: { uz: "📦 Ish topshirildi - tekshiring", ru: "📦 Работа сдана - проверьте", en: "📦 Work delivered - please review" },
   revision: { uz: "🔁 Mijoz qayta ishlashni so’radi", ru: "🔁 Клиент попросил доработку", en: "🔁 The client asked for a revision" },
   completed: { uz: "🏁 Buyurtma yakunlandi", ru: "🏁 Заказ завершён", en: "🏁 Order completed" },
   declined: { uz: "❌ Mutaxassis buyurtmani rad etdi", ru: "❌ Специалист отклонил заказ", en: "❌ The specialist declined the order" },
   cancelled: { uz: "❌ Buyurtma bekor qilindi", ru: "❌ Заказ отменён", en: "❌ The order was cancelled" },
   // ---- botga fayl/xabar tashlash (Telegram orqali material almashish) ----
   selected: {
-    uz: "📂 «{title}» buyurtmasi tanlandi.\nVideo, rasm, hujjat (2 GB gacha) yoki xabarni shu yerga tashlang — {other}ga o’zim yetkazaman. Bir-biringizning Telegramingiz ko’rinmaydi.",
-    ru: "📂 Выбран заказ «{title}».\nОтправляйте сюда видео, фото, документы (до 2 ГБ) или сообщения — я передам их: {other}. Telegram друг друга вы не видите.",
-    en: "📂 Order “{title}” selected.\nSend videos, photos, documents (up to 2 GB) or messages here — I’ll pass them to the {other}. You don’t see each other’s Telegram.",
+    uz: "📂 «{title}» buyurtmasi tanlandi.\nVideo, rasm, hujjat (2 GB gacha) yoki xabarni shu yerga tashlang - {other}ga o’zim yetkazaman. Bir-biringizning Telegramingiz ko’rinmaydi.",
+    ru: "📂 Выбран заказ «{title}».\nОтправляйте сюда видео, фото, документы (до 2 ГБ) или сообщения - я передам их: {other}. Telegram друг друга вы не видите.",
+    en: "📂 Order “{title}” selected.\nSend videos, photos, documents (up to 2 GB) or messages here - I’ll pass them to the {other}. You don’t see each other’s Telegram.",
   },
   toClient: { uz: "mijoz", ru: "клиенту", en: "client" },
   toSpecialist: { uz: "mutaxassis", ru: "специалисту", en: "specialist" },
@@ -94,17 +94,17 @@ const T: Record<string, Record<Lang, string>> = {
     en: "I don’t know which order this is for. Open the order on the site and press “Send via Telegram”.",
   },
   closed: {
-    uz: "«{title}» buyurtmasi yopilgan — endi bu yerga yuborib bo’lmaydi.",
-    ru: "Заказ «{title}» закрыт — отправлять в него больше нельзя.",
-    en: "Order “{title}” is closed — you can’t send to it anymore.",
+    uz: "«{title}» buyurtmasi yopilgan - endi bu yerga yuborib bo’lmaydi.",
+    ru: "Заказ «{title}» закрыт - отправлять в него больше нельзя.",
+    en: "Order “{title}” is closed - you can’t send to it anymore.",
   },
   sentFile: { uz: "✅ «{title}»ga yuborildi: {name}", ru: "✅ Отправлено в «{title}»: {name}", en: "✅ Sent to “{title}”: {name}" },
   waitingOther: {
-    uz: "Ikkinchi tomon hali botni ulamagan — fayl saytdagi loyiha xonasida turibdi, ulanishi bilan unga yetkazaman.",
-    ru: "Другая сторона ещё не подключила бота — файл ждёт в комнате проекта на сайте и будет передан, как только она подключится.",
-    en: "The other side hasn’t connected the bot yet — the file waits in the project room and will be delivered once they connect.",
+    uz: "Ikkinchi tomon hali botni ulamagan - fayl saytdagi loyiha xonasida turibdi, ulanishi bilan unga yetkazaman.",
+    ru: "Другая сторона ещё не подключила бота - файл ждёт в комнате проекта на сайте и будет передан, как только она подключится.",
+    en: "The other side hasn’t connected the bot yet - the file waits in the project room and will be delivered once they connect.",
   },
-  replyHint: { uz: "Javob yozsangiz — shu buyurtmaga boradi.", ru: "Ваш ответ уйдёт в этот заказ.", en: "Your reply goes to this order." },
+  replyHint: { uz: "Javob yozsangiz - shu buyurtmaga boradi.", ru: "Ваш ответ уйдёт в этот заказ.", en: "Your reply goes to this order." },
   unsupported: {
     uz: "Bu turdagi xabarni yuborib bo’lmaydi. Video, rasm, hujjat, audio yoki matn yuboring.",
     ru: "Такой тип сообщения не поддерживается. Отправьте видео, фото, документ, аудио или текст.",
@@ -281,7 +281,7 @@ export async function afterLinked(u: { id: string; tgChatId: number | null; tgOr
 type FileRow = typeof orderFiles.$inferSelect;
 async function deliverFile(chatId: number, f: FileRow, title: string, from: "fromClient" | "fromSpecialist", l: Lang, orderId: string, note = "") {
   if (!f.tgFileId) return null;
-  const caption = [`📎 <b>«${escapeHtml(title)}»</b> — ${T[from][l]}`, escapeHtml(f.name), note, `<i>${escapeHtml(T.replyHint[l])}</i>`]
+  const caption = [`📎 <b>«${escapeHtml(title)}»</b> - ${T[from][l]}`, escapeHtml(f.name), note, `<i>${escapeHtml(T.replyHint[l])}</i>`]
     .filter(Boolean)
     .join("\n");
   return sendTgFile(chatId, (f.tgKind as TgKind) ?? "document", f.tgFileId, caption.slice(0, 1000), openButton(orderId, l));
@@ -364,7 +364,7 @@ export async function relayFromTelegram(chatId: number, m: TgIncoming): Promise<
   if (other?.tgChatId) {
     const r = await tgCall("sendMessage", {
       chat_id: other.tgChatId,
-      text: [`💬 <b>«${escapeHtml(title)}»</b> — ${T[from][ol]}`, escapeHtml(safe), masked ? T.maskedNote[ol] : null, `<i>${escapeHtml(T.replyHint[ol])}</i>`]
+      text: [`💬 <b>«${escapeHtml(title)}»</b> - ${T[from][ol]}`, escapeHtml(safe), masked ? T.maskedNote[ol] : null, `<i>${escapeHtml(T.replyHint[ol])}</i>`]
         .filter(Boolean)
         .join("\n"),
       parse_mode: "HTML",

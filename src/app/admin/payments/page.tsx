@@ -68,7 +68,7 @@ export default async function AdminPayments({ searchParams }: { searchParams: Pr
             ) : (
               // Chek yo'q: to'lov bank xabaridan avtomatik tasdiqlanadi (yoki muddati o'tib bekor bo'ladi)
               <span className="grid h-28 w-20 shrink-0 place-items-center rounded-xl border border-dashed border-line-strong p-2 text-center text-[0.68rem] leading-tight text-muted sm:h-36 sm:w-28">
-                Chek yo&apos;q — bank xabarini kutadi
+                Chek yo&apos;q - bank xabarini kutadi
               </span>
             )}
             <div className="min-w-0 flex-1 space-y-1.5 text-sm">
@@ -94,14 +94,14 @@ export default async function AdminPayments({ searchParams }: { searchParams: Pr
               {p.reviewedBy && (
                 <p className="text-xs text-muted">
                   Ko&apos;rib chiqdi: {p.reviewedBy}
-                  {p.adminNote && ` — ${p.adminNote}`}
+                  {p.adminNote && ` - ${p.adminNote}`}
                 </p>
               )}
               {p.status === "PENDING" && (
                 <div className="space-y-2 border-t border-line pt-3">
                   <ActionForm action={adminApprovePayment.bind(null, p.id)} confirmText="Tasdiqlaysizmi? TOP darhol yoqiladi.">
                     <SubmitButton size="sm" className="w-full">
-                      ✓ Pul tushdi — tasdiqlash
+                      ✓ Pul tushdi - tasdiqlash
                     </SubmitButton>
                   </ActionForm>
                   <ActionForm action={adminRejectPayment.bind(null, p.id)} className="flex gap-2">

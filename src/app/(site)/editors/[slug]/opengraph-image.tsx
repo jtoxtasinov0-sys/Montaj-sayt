@@ -16,7 +16,7 @@ import { initials } from "@/lib/utils";
  * profil rasmi, ism, yo'nalish, daraja, narx va baho — sayt uslubida oq-qora.
  * Havolani ochuvchi botlar cookie yubormaydi, shuning uchun yozuvlar asosiy til (o'zbekcha) da.
  */
-export const alt = `${SITE_NAME} — videomontajor`;
+export const alt = `${SITE_NAME} - videomontajor`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 // Profil o'zgarsa rasm ham yangilansin (Telegram baribir o'zida bir necha kun saqlaydi)
