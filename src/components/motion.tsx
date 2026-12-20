@@ -46,16 +46,3 @@ export function SplitText({
     </span>
   );
 }
-
-/**
- * Gemini'da chizilgan chiziqli ikonka (public/images/icons/glyphs-v2.svg, potrace bilan vektorlashtirilgan).
- * Rangi matn rangidan — mavzu bilan almashadi. Animatsiyasiz, biroz qalinroq chiziq bilan shunchaki turadi;
- * faqat hero'da (`.glyph-load` ichida) chiziq bo'ylab bir marta o'zini chizadi.
- */
-export function GlyphIcon({ name, className }: { name: string; className?: string }) {
-  return (
-    <svg aria-hidden viewBox="0 0 1024 1024" className={cn("glyph", className)}>
-      <use href={`/images/icons/glyphs-v2.svg#${name}`} />
-    </svg>
-  );
-}

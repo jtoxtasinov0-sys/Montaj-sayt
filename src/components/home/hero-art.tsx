@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GlyphIcon } from "@/components/motion";
+import { GlyphIcon } from "@/components/glyphs";
 import { cn } from "@/lib/utils";
 
-/** Gemini'da chizilgan hero illyustratsiyalari (glyphs-v2.svg dagi nomlar) — Montaj Club uchun hammasi */
+/** Hero illyustratsiyalari (glyphs.tsx dagi oddiy chiziqli ikonkalar) — Montaj Club uchun hammasi */
 const ART_ALL = ["h-reel", "h-camera", "h-clapper", "h-desk"];
 /** Chizilib bo'lgach shuncha turadi, keyin so'nib, keyingisi chiziladi */
 const HOLD_MS = 6500;
@@ -49,9 +49,9 @@ export function HeroArt({ className, art = ART_ALL }: { className?: string; art?
       onPointerLeave={() => (hovered.current = false)}
       className={cn("glyph-load", out && "glyph-out", className)}
     >
-      {/* key — yangi rasm qayta o'rnatiladi va chizilish animatsiyasi boshidan boshlanadi.
-          stroke-width 30 — katta o'lchamda ham "biroz qalin" (mayda shtrixlar bir-biriga yopishib ketmaydi) */}
-      <GlyphIcon key={ART[i]} name={ART[i]} className="h-[clamp(14rem,22vw,20rem)] w-[clamp(14rem,22vw,20rem)] [stroke-width:30]" />
+      {/* key — yangi ikonka qayta o'rnatiladi va chizilish animatsiyasi boshidan boshlanadi.
+          --glyph-sw 0.3 — katta o'lchamda ham ingichka (~3px) bitta chiziq */}
+      <GlyphIcon key={ART[i]} name={ART[i]} className="h-[clamp(11rem,16vw,15rem)] w-[clamp(11rem,16vw,15rem)] [--glyph-sw:0.3]" />
     </div>
   );
 }

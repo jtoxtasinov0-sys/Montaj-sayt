@@ -13,7 +13,7 @@ export default async function AdminAudit() {
     <>
       <AdminHead
         title="Tarix"
-        text="Saytdagi muhim harakatlar: kim qachon nima qildi (to'lov tasdiqlash, TOP berish, bloklash va h.k.). Faqat ko'rish uchun — biror narsa noto'g'ri ketsa, shu yerdan topasiz."
+        text="Saytdagi muhim harakatlar: kim qachon nima qildi (to'lov tasdiqlash, TOP berish, bloklash va h.k.). Faqat ko'rish uchun - biror narsa noto'g'ri ketsa, shu yerdan topasiz."
       />
       <Table head={["Vaqt (Toshkent)", "Kim", "Nima qildi", "Tafsilot", "IP"]} empty={rows.length === 0}>
         {rows.map((l) => (

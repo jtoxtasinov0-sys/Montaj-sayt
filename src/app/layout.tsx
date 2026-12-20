@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const [d, locale] = await Promise.all([getDict(), getLocale()]);
   return {
     metadataBase: new URL(env.appUrl),
-    title: { default: d.meta.title, template: `%s — ${SITE_NAME}` },
+    title: { default: d.meta.title, template: `%s - ${SITE_NAME}` },
     description: d.meta.description,
     keywords: d.meta.keywords,
     applicationName: SITE_NAME,

@@ -58,7 +58,7 @@ export default async function AdminSettings() {
               <h2 className="text-lg font-medium">Kontaktlarni yashirish</h2>
               <p className="text-sm text-muted">
                 Yoqilgan bo&apos;lsa: montajor/videografning shaxsiy Telegrami profilda va buyurtmada ko&apos;rinmaydi, chatda yozilgan telefon
-                raqam, @username, t.me havolalar &quot;•••&quot; bo&apos;ladi. Mijoz va mutaxassis faqat sayt ichida (yoki bot orqali) gaplashadi —
+                raqam, @username, t.me havolalar &quot;•••&quot; bo&apos;ladi. Mijoz va mutaxassis faqat sayt ichida (yoki bot orqali) gaplashadi -
                 saytni chetlab o&apos;tib ishlab ketmaydi. Portfolio havolalari (kanal, Instagram, YouTube) ko&apos;rinishda qoladi.
               </p>
             </div>
@@ -96,7 +96,7 @@ export default async function AdminSettings() {
           <div className="card card-solid space-y-3 p-6">
             <h2 className="text-lg font-medium">Avtomatik to&apos;lov tasdiqlash</h2>
             <p className="text-sm text-muted">
-              Har bir montajorga shaxsiy summa beriladi (narx + 100–999 so&apos;m kod). Kartaga aynan shu summa tushgani haqidagi bank xabari kelsa —
+              Har bir montajorga shaxsiy summa beriladi (narx + 100–999 so&apos;m kod). Kartaga aynan shu summa tushgani haqidagi bank xabari kelsa -
               TOP o&apos;zi yoqiladi, chek tekshirish shart emas.
             </p>
             <ol className="list-decimal space-y-2 pl-5 text-sm">
@@ -108,7 +108,7 @@ export default async function AdminSettings() {
                 </code>
               </li>
               <li>
-                <b>Bir bosishda:</b> bank bildirishnomasini (CardXabar, HUMO bot va h.k.) admin Telegram botga forward qiling — bot summani topib,
+                <b>Bir bosishda:</b> bank bildirishnomasini (CardXabar, HUMO bot va h.k.) admin Telegram botga forward qiling - bot summani topib,
                 to&apos;lovni tasdiqlaydi.
               </li>
             </ol>
@@ -124,7 +124,7 @@ export default async function AdminSettings() {
                 <h3 className="font-medium">Avto-tasdiqlashni sinash</h3>
                 <p className="mt-1 text-sm text-muted">
                   Montajor akkauntida «TOP ga chiqish»ni bosing va chiqqan aniq summani yodda tuting. Keyin shu yerga bank SMS&apos;iga
-                  o&apos;xshash matn yozing — sayt uni haqiqiy SMS kelgandek tekshiradi va summa mos kelsa TOP&apos;ni o&apos;zi yoqadi.
+                  o&apos;xshash matn yozing - sayt uni haqiqiy SMS kelgandek tekshiradi va summa mos kelsa TOP&apos;ni o&apos;zi yoqadi.
                 </p>
               </div>
               <textarea
@@ -138,7 +138,7 @@ export default async function AdminSettings() {
               <SubmitButton size="sm" variant="ghost">
                 Bank xabarini sinash
               </SubmitButton>
-              <p className="text-xs text-muted">Pul haqiqatan tushganini tekshirmaydi — faqat sinov uchun.</p>
+              <p className="text-xs text-muted">Pul haqiqatan tushganini tekshirmaydi - faqat sinov uchun.</p>
             </ActionForm>
           </div>
 
@@ -154,7 +154,7 @@ export default async function AdminSettings() {
               <li>{check(env.appUrl.startsWith("https://"))} APP_URL https</li>
             </ul>
             <p className="text-xs text-muted">
-              Botga /start yozing — u chat ID va sizning ID raqamingizni ko&apos;rsatadi. Keyin .env ga yozib, quyidagi tugma bilan webhookni ulang.
+              Botga /start yozing - u chat ID va sizning ID raqamingizni ko&apos;rsatadi. Keyin .env ga yozib, quyidagi tugma bilan webhookni ulang.
             </p>
             <div className="flex flex-wrap gap-2">
               <ActionForm action={adminTelegramSetup}>

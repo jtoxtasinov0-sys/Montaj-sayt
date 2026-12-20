@@ -36,7 +36,7 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
     <>
       <AdminHead
         title="Buyurtmalar"
-        text="Mijozlar montajorlarga bergan ishlar. Odatda aralashish shart emas — faqat muammo bo'lsa (aldov, nizo, spam) buyurtmani bekor qilasiz."
+        text="Mijozlar montajorlarga bergan ishlar. Odatda aralashish shart emas - faqat muammo bo'lsa (aldov, nizo, spam) buyurtmani bekor qilasiz."
       />
       <FilterTabs base="/admin/orders" current={status} items={[{ label: "Barchasi" }, ...STATUSES.map((s) => ({ value: s, label: LABEL[s] }))]} />
       <Table head={["Buyurtma", "Mijoz / Montajor", "Narx", "Muddat", "Holat", ""]} empty={rows.length === 0}>
@@ -53,7 +53,7 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
             <td className="px-4 py-3 text-xs">
               <span className="text-muted">Mijoz:</span> {client}
               <p>
-                <span className="text-muted">Montajor:</span> {editor ?? "—"}
+                <span className="text-muted">Montajor:</span> {editor ?? "-"}
               </p>
             </td>
             <td className="px-4 py-3">${o.agreedPriceUsd ?? o.budgetUsd}</td>

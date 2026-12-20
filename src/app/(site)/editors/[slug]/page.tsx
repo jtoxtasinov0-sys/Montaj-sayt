@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     : truncate(fmt(d.meta.editorDescription, { name: p.displayName, details, site: SITE_NAME }), 158);
   // Havola rasmi (ism, rasm, narx, baho bilan) — shu papkadagi opengraph-image.tsx chizadi
   return pageMeta({
-    title: `${p.displayName} — ${p.headline || d.meta.editorFallbackTitle}`,
+    title: `${p.displayName} - ${p.headline || d.meta.editorFallbackTitle}`,
     description,
     path: `/editors/${p.slug}`,
     locale,
@@ -202,12 +202,12 @@ export default async function EditorProfilePage({ params }: Params) {
         {[
           {
             icon: Star,
-            v: p.ratingCount ? p.ratingAvg.toFixed(1) : "—",
+            v: p.ratingCount ? p.ratingAvg.toFixed(1) : "-",
             l: fmt(d.editors.reviews, { n: p.ratingCount }),
             extra: p.ratingCount ? <RatingStars value={p.ratingAvg} /> : null,
           },
           { icon: Trophy, v: String(p.completedOrders), l: d.stats.completed },
-          { icon: Clock, v: onTimePct !== null ? `${onTimePct}%` : "—", l: d.rating.onTime },
+          { icon: Clock, v: onTimePct !== null ? `${onTimePct}%` : "-", l: d.rating.onTime },
           { icon: Calendar, v: formatDate(data.userCreatedAt, locale), l: d.profile.memberSince },
         ].map((s) => (
           <div key={s.l} className="card p-4 sm:p-5">

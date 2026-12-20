@@ -385,7 +385,7 @@ export async function getRecentReviews(limit = 6, space?: Space) {
     // Mijoz maxfiyligi: faqat ism va familiyaning bosh harfi ("Jasur T.")
     return rows.map((r) => {
       const [first, last] = (r.authorName || "").trim().split(/\s+/);
-      return { ...r, authorName: first ? `${first}${last ? ` ${last[0]}.` : ""}` : "—" };
+      return { ...r, authorName: first ? `${first}${last ? ` ${last[0]}.` : ""}` : "-" };
     });
   });
 }

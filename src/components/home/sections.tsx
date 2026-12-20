@@ -4,7 +4,8 @@ import { CountUp } from "@/components/client-effects";
 import { EditorCard } from "@/components/editor-card";
 import { StackCards, type StackCardItem } from "@/components/home/stack-cards";
 import { LogoMark } from "@/components/logo";
-import { GlyphIcon, SplitText } from "@/components/motion";
+import { GlyphIcon } from "@/components/glyphs";
+import { SplitText } from "@/components/motion";
 import type { PriceTier, PromotionPlan } from "@/db/schema";
 import { HOME_TOP_COUNT, TOP_ROTATE_MINUTES } from "@/lib/constants";
 import type { EditorCardData } from "@/lib/data";
@@ -207,7 +208,7 @@ export function ShowcaseSection({ d, space = "edit" }: { d: Dict; space?: Space 
         {WORK_KEYS[space].map((key, i) => (
           <Link key={key} href={`${SPACE_CATALOG[space]}?category=${key}`} className={cn("work group block", i % 2 === 1 && "mt-10 md:mt-24")}>
             <div className="work-media aspect-square sm:aspect-[16/10] md:aspect-[16/9]">
-              <div className="work-zoom grid place-items-center">
+              <div className="work-zoom">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/images/work/${key}-3d-v2.webp`} alt="" width={640} height={640} loading="lazy" decoding="async" className="work-3d" />
               </div>
@@ -288,8 +289,9 @@ function HowCard({
       <p className="mt-5 max-w-md text-2xl leading-snug font-light tracking-tight sm:text-3xl">{lead}</p>
       <ol className="mt-8 flex-1">
         {steps.map((s, i) => (
-          <li key={s.t} className="grid grid-cols-[3.25rem_1fr] items-start gap-4 border-t border-line py-5">
-            <GlyphIcon name={icons[i]} className="h-12 w-12" />
+          <li key={s.t} className="grid grid-cols-[1.75rem_1fr] items-start gap-4 border-t border-line py-5 sm:gap-5">
+            {/* Ikonka balandligi sarlavha qatori bilan bir xil (text-lg → 1.75rem) — matn bilan bir chiziqda turadi */}
+            <GlyphIcon name={icons[i]} className="h-7 w-7" />
             <div>
               <p className="flex items-baseline gap-2 text-lg font-medium tracking-tight">
                 <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
@@ -351,7 +353,7 @@ export function PromoSection({ d, plans }: { d: Dict; plans: PromotionPlan[] }) 
       <Rule className="mb-12" />
       <div className="grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-20">
         <div data-reveal>
-          <GlyphIcon name="e-top" className="h-16 w-16" />
+          <GlyphIcon name="e-top" className="h-12 w-12 [--glyph-sw:1.1]" />
           <h2 className="h-section mt-8 text-[clamp(2.4rem,5vw,4.4rem)] text-balance">
             <SplitText text={d.promo.title} />
           </h2>

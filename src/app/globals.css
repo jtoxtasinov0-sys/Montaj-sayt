@@ -627,24 +627,23 @@
     --primary-fg: var(--invert-bg);
   }
 
-  /* Gemini'da chizilgan chiziqli ikonka (<GlyphIcon>). Ikonka — to'ldirilgan shakl; ustidan xuddi shu rangdagi
-     kontur (stroke) chiziqlarni biroz qalinlashtiradi. Animatsiyasiz, shunchaki turadi.
-     stroke-width yo'lning ichki koordinatalarida (0.1 masshtab, ikonka o'lchami bilan birga o'sadi):
-     48px ikonkada 140 ≈ +0.65px. Yo'llar pathLength="1" — hero'dagi chizilish animatsiyasi uchun. */
+  /* Oddiy bitta chiziqli ikonka (<GlyphIcon>, 24×24 to'r): ichi bo'sh, yumaloq uchli kontur.
+     Qalinlik — to'r birligida (`--glyph-sw`): 28px ikonkada 1.6 ≈ 1.9px. Katta (hero) ikonkada kichikroq qiymat beriladi.
+     Yo'llar pathLength="1" — hero'dagi chizilish animatsiyasi uchun. */
   .glyph {
     flex-shrink: 0;
     overflow: visible;
-    fill: currentColor;
+    fill: none;
     stroke: currentColor;
-    stroke-width: 140;
+    stroke-width: var(--glyph-sw, 1.6);
     stroke-linejoin: round;
     stroke-linecap: round;
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
   }
-  /* Hero: oddiy chizilish — kontur chiziq bo'ylab chiziladi, keyin ichi to'ladi va qalin chiziq bilan qoladi */
+  /* Hero: ikonka chiziq bo'ylab o'zini chizadi va shunday turadi */
   .glyph-load .glyph {
-    animation: glyph-ink 2.4s cubic-bezier(0.45, 0, 0.25, 1) 0.3s backwards;
+    animation: glyph-ink 2s cubic-bezier(0.45, 0, 0.25, 1) 0.3s backwards;
   }
   /* Almashish oldidan sokin so'nadi (HeroArt) */
   .glyph-out .glyph {
@@ -719,7 +718,12 @@
     position: absolute;
     inset: 0;
   }
+  /* Kartaning qoq o'rtasida, to'liq ko'rinadi: grid ichida rasm o'z 640px balandligi bilan qatorni cho'zib,
+     pastga surilib kesilib qolardi — endi kartaga nisbatan absolyut joylashadi */
   .work-3d {
+    position: absolute;
+    inset: 0;
+    margin: auto;
     width: 84%;
     height: 84%;
     object-fit: contain;
@@ -994,18 +998,12 @@
     transform: translateX(0);
   }
 }
-/* Hero ikonkasi: kontur chiziq bo'ylab chiziladi, keyin ichi to'ladi (kontur qoladi — chiziq qalinroq ko'rinadi) */
+/* Hero ikonkasi: chiziq bo'ylab chiziladi */
 @keyframes glyph-ink {
-  0% {
-    fill-opacity: 0;
+  from {
     stroke-dashoffset: 1;
   }
-  62% {
-    fill-opacity: 0;
-    stroke-dashoffset: 0;
-  }
-  100% {
-    fill-opacity: 1;
+  to {
     stroke-dashoffset: 0;
   }
 }

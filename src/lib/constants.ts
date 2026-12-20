@@ -21,7 +21,7 @@ export const LOCALES = ["uz", "ru", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "uz";
 
-/** Yo'nalishlar. `icon` — public/images/icons dagi Gemini'da chizilgan oq-qora ikonka */
+/** Yo'nalishlar. `icon` — yo'nalish ikonkasining nomi */
 export const CATEGORIES = [
   { key: "reels", icon: "reels" },
   { key: "youtube", icon: "youtube" },

@@ -102,7 +102,7 @@ async function handleCallback(cq: NonNullable<Update["callback_query"]>) {
   if (!res) return;
   await tgCall("answerCallbackQuery", {
     callback_query_id: cq.id,
-    text: res.ok ? (action === "pa" ? "✅ Tasdiqlandi — TOP faollashdi" : "❌ Rad etildi") : "Bu to'lov allaqachon ko'rib chiqilgan",
+    text: res.ok ? (action === "pa" ? "✅ Tasdiqlandi - TOP faollashdi" : "❌ Rad etildi") : "Bu to'lov allaqachon ko'rib chiqilgan",
   });
 }
 
@@ -140,8 +140,8 @@ async function handleMessage(msg: { chat: { id: number; type?: string }; from?: 
         `Chat ID: <code>${msg.chat.id}</code>`,
         msg.from ? `Sizning ID: <code>${msg.from.id}</code>` : "",
         "",
-        "Buyruqlar: /stats — statistika, /pending — kutilayotgan to'lovlar",
-        "Bank xabarini (kartaga pul tushgani haqida) shu yerga forward qiling — summa mos kelsa, TOP avtomatik yoqiladi.",
+        "Buyruqlar: /stats - statistika, /pending - kutilayotgan to'lovlar",
+        "Bank xabarini (kartaga pul tushgani haqida) shu yerga forward qiling - summa mos kelsa, TOP avtomatik yoqiladi.",
       ].join("\n"),
     );
     return;
@@ -187,8 +187,8 @@ async function handleMessage(msg: { chat: { id: number; type?: string }; from?: 
     const matched = await matchIncoming(amounts, "telegram", text);
     await reply(
       matched.length
-        ? matched.map((m) => `✅ ${escapeHtml(m.editor)} — ${formatUzs(m.amount)} so'm. TOP yoqildi.`).join("\n")
-        : `🔎 Mos kutilayotgan to'lov topilmadi (${amounts.map((a) => formatUzs(a)).join(", ")} so'm). /pending — ro'yxat`,
+        ? matched.map((m) => `✅ ${escapeHtml(m.editor)} - ${formatUzs(m.amount)} so'm. TOP yoqildi.`).join("\n")
+        : `🔎 Mos kutilayotgan to'lov topilmadi (${amounts.map((a) => formatUzs(a)).join(", ")} so'm). /pending - ro'yxat`,
     );
     return;
   }
@@ -206,7 +206,7 @@ async function handleMessage(msg: { chat: { id: number; type?: string }; from?: 
       return;
     }
     for (const r of rows) {
-      await reply(`<b>${escapeHtml(r.name)}</b> — ${escapeHtml(r.plan)}, ${formatUzs(r.amount)} so'm\n<code>${r.id}</code>`, {
+      await reply(`<b>${escapeHtml(r.name)}</b> - ${escapeHtml(r.plan)}, ${formatUzs(r.amount)} so'm\n<code>${r.id}</code>`, {
         reply_markup: {
           inline_keyboard: [
             [

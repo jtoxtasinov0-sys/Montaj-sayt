@@ -40,7 +40,7 @@ export default async function AdminPlan() {
     <div className="space-y-4">
       <AdminHead
         title="TOP tarif"
-        text="Montajor pul to'lab katalogda va bosh sahifada eng tepada turadi. Saytda bitta tarif bor — shu yerda uning narxini, necha kunligini va nechta joy borligini o'zgartirasiz."
+        text="Montajor pul to'lab katalogda va bosh sahifada eng tepada turadi. Saytda bitta tarif bor - shu yerda uning narxini, necha kunligini va nechta joy borligini o'zgartirasiz."
       />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_1.15fr]">
@@ -71,7 +71,7 @@ export default async function AdminPlan() {
             )}
             <p className="mt-2 text-xs text-muted">
               {slots > 0 && usage.used >= slots
-                ? `Joylar to'lgan — yangi montajor sotib ola olmaydi${usage.nextFree ? `. Birinchi joy ${shortDay(usage.nextFree)} da bo'shaydi` : ""}.`
+                ? `Joylar to'lgan - yangi montajor sotib ola olmaydi${usage.nextFree ? `. Birinchi joy ${shortDay(usage.nextFree)} da bo'shaydi` : ""}.`
                 : "Tasdiq kutayotgan to'lovlar ham joy band qiladi."}
             </p>
           </div>
@@ -91,7 +91,7 @@ export default async function AdminPlan() {
             </Field>
           </div>
           <label className="check">
-            <input type="checkbox" name="isActive" defaultChecked={active} /> Sotuvda — montajorlar sotib ola oladi
+            <input type="checkbox" name="isActive" defaultChecked={active} /> Sotuvda - montajorlar sotib ola oladi
           </label>
           <div>
             <SubmitButton>Saqlash</SubmitButton>
@@ -130,14 +130,14 @@ export default async function AdminPlan() {
             {[
               <>
                 Montajor kabinetida &quot;TOP ga chiqish&quot; tugmasini bosadi va o&apos;ziga berilgan aniq summani kartaga o&apos;tkazadi (masalan{" "}
-                {formatUzs(price + 437)} — oxirgi raqamlar uning shaxsiy kodi).
+                {formatUzs(price + 437)} - oxirgi raqamlar uning shaxsiy kodi).
               </>,
               <>
-                Bank xabari kelishi bilan TOP o&apos;zi yoqiladi. Chek yuborgan bo&apos;lsa — &quot;To&apos;lovlar&quot; bo&apos;limida siz
+                Bank xabari kelishi bilan TOP o&apos;zi yoqiladi. Chek yuborgan bo&apos;lsa - &quot;To&apos;lovlar&quot; bo&apos;limida siz
                 tasdiqlaysiz.
               </>,
               <>
-                TOP&apos;dagilar katalogda va bosh sahifada eng tepada turadi, har {TOP_ROTATE_MINUTES} daqiqada navbat bilan almashadi — hammaga
+                TOP&apos;dagilar katalogda va bosh sahifada eng tepada turadi, har {TOP_ROTATE_MINUTES} daqiqada navbat bilan almashadi - hammaga
                 teng.
               </>,
               <>Joylar to&apos;lsa, yangi montajor kutadi. TOP&apos;dagi montajor yana to&apos;lasa, kunlar oxiriga qo&apos;shiladi.</>,

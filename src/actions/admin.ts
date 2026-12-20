@@ -26,7 +26,7 @@ export async function adminApprovePayment(id: string, _p: ActionState, _fd: Form
     if (!uuid.safeParse(id).success) return fail("Noto'g'ri ID");
     const r = await approvePayment(id, { label: user.email, actorId: user.id });
     revalidatePath("/admin", "layout");
-    return r.ok ? ok("✅ Tasdiqlandi — TOP faollashdi") : fail("Bu to'lov allaqachon ko'rib chiqilgan");
+    return r.ok ? ok("✅ Tasdiqlandi - TOP faollashdi") : fail("Bu to'lov allaqachon ko'rib chiqilgan");
   });
 }
 
@@ -173,7 +173,7 @@ export async function adminSavePlan(_p: ActionState, fd: FormData): Promise<Acti
     invalidate("plans");
     await audit({ actorId: user.id, actorLabel: user.email, action: "plan.save", targetType: "plan", targetId: String(plan?.id ?? "new"), meta: values, ip });
     revalidatePath("/admin", "layout");
-    return ok("Saqlandi — yangi narx darhol saytda ko'rinadi");
+    return ok("Saqlandi - yangi narx darhol saytda ko'rinadi");
   });
 }
 
@@ -243,7 +243,7 @@ export async function adminTestIncoming(_p: ActionState, fd: FormData): Promise<
     }
     await audit({ actorId: user.id, actorLabel: user.email, action: "payment.auto", targetType: "payment", targetId: matched[0].paymentId, meta: { test: true }, ip });
     revalidatePath("/admin", "layout");
-    return ok(matched.map((m) => `✅ Avto-tasdiqlandi: ${m.editor} — ${formatUzs(m.amount)} so'm. TOP yoqildi.`).join(" "));
+    return ok(matched.map((m) => `✅ Avto-tasdiqlandi: ${m.editor} - ${formatUzs(m.amount)} so'm. TOP yoqildi.`).join(" "));
   });
 }
 
@@ -260,7 +260,7 @@ export async function adminSetContactsHidden(_p: ActionState, fd: FormData): Pro
     invalidate("editors:");
     await audit({ actorId: user.id, actorLabel: user.email, action: "settings.contacts", meta: { hidden }, ip });
     revalidatePath("/", "layout");
-    return ok(hidden ? "Kontaktlar yashirildi — muloqot faqat sayt ichida" : "Kontaktlar ochiq ko'rsatiladi");
+    return ok(hidden ? "Kontaktlar yashirildi - muloqot faqat sayt ichida" : "Kontaktlar ochiq ko'rsatiladi");
   });
 }
 
