@@ -289,9 +289,9 @@ function HowCard({
       <p className="mt-5 max-w-md text-2xl leading-snug font-light tracking-tight sm:text-3xl">{lead}</p>
       <ol className="mt-8 flex-1">
         {steps.map((s, i) => (
-          <li key={s.t} className="grid grid-cols-[1.75rem_1fr] items-start gap-4 border-t border-line py-5 sm:gap-5">
-            {/* Ikonka balandligi sarlavha qatori bilan bir xil (text-lg → 1.75rem) — matn bilan bir chiziqda turadi */}
-            <GlyphIcon name={icons[i]} className="h-7 w-7" />
+          <li key={s.t} className="grid grid-cols-[2.25rem_1fr] items-start gap-4 border-t border-line py-5 sm:gap-5">
+            {/* Ikonka sal kattaroq (2.25rem) — sarlavha qatori bilan yuqoridan tekislangan */}
+            <GlyphIcon name={icons[i]} className="h-9 w-9" />
             <div>
               <p className="flex items-baseline gap-2 text-lg font-medium tracking-tight">
                 <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
